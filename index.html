@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>點心茶樓 v4.1 · 個人化反應分佈可視化研究版</title>
+  <title>點心茶樓 · 反應與認知挑戰</title>
   <style>
 .flex-1{flex:1 1 0%}
 .bg-slate-950\/85{background-color:rgba(2,6,23,0.85)}
@@ -1171,7 +1171,159 @@
   }
   .fb-actions .primary{flex:1 1 220px}
   .fb-actions .secondary{flex:0 1 auto}
+
+  /* ---------- v5.0 MoCA 對應認知小測 & 臨床對照面板樣式 ---------- */
+  .webview-warn-banner{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 16px;border-radius:14px;
+    background:rgba(245,158,11,.14);border:1px solid rgba(251,191,36,.45);
+    color:#fde68a;font-size:12.5px;line-height:1.55;
+  }
+  .moca-lobby-card{
+    background:linear-gradient(155deg,rgba(25,52,44,.95),rgba(13,29,24,.96))!important;
+    border:1px solid rgba(99,214,171,.42)!important;
+    border-radius:20px!important;
+    padding:20px 22px;
+    box-shadow:var(--sh-sm);
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .moca-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;
+    background:rgba(99,214,171,.16);color:#7ef2c8;border:1px solid rgba(99,214,171,.38);
+  }
+  .moca-disclaimer-pill{
+    padding:9px 13px;border-radius:12px;
+    background:rgba(233,192,126,.09);border:1px solid rgba(233,192,126,.30);
+    color:#f6dfb6;font-size:12px;line-height:1.55;
+  }
+  .moca-shell{
+    background:linear-gradient(165deg,rgba(23,46,37,.96),rgba(12,26,20,.97));
+    border:1px solid var(--line-gold);border-radius:22px;
+    padding:22px 24px;box-shadow:var(--sh);
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .moca-stepper{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;
+  }
+  .moca-step-dot{
+    padding:8px 6px;border-radius:11px;text-align:center;
+    font-size:11.5px;font-weight:800;
+    background:rgba(7,19,14,.62);border:1px solid var(--line);color:var(--muted);
+  }
+  .moca-step-dot.active{
+    background:linear-gradient(140deg,var(--gold-hi),#d9a75f);
+    color:#1b2a20;border-color:rgba(255,240,205,.7);
+  }
+  .moca-step-dot.done{
+    background:rgba(99,214,171,.16);color:#8af5ce;border-color:rgba(99,214,171,.42);
+  }
+  .moca-word-grid{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;
+  }
+  @media(max-width:640px){
+    .moca-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .moca-stepper{grid-template-columns:repeat(5,minmax(0,1fr));font-size:10px}
+  }
+  .moca-word-card{
+    min-height:84px;padding:12px 8px;border-radius:16px!important;
+    background:rgba(7,19,14,.76)!important;border:2px solid rgba(233,192,126,.35)!important;
+    color:#fff7e7!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    font-family:var(--serif);font-size:22px;font-weight:900;cursor:pointer;
+    transition:all .16s ease;
+  }
+  .moca-word-card small{font-family:inherit;font-size:11px;font-weight:700;color:var(--gold)}
+  .moca-word-card.confirmed{
+    background:rgba(99,214,171,.18)!important;border-color:#63d6ab!important;color:#d6f7ea!important;
+  }
+  .moca-choice-grid{
+    display:flex;flex-wrap:wrap;gap:8px;
+  }
+  .moca-choice-btn{
+    flex:1 1 88px;min-height:46px;padding:8px 10px;border-radius:12px!important;
+    background:rgba(7,19,14,.72)!important;border:1px solid var(--line)!important;
+    color:var(--txt)!important;font-size:14.5px;font-weight:800;cursor:pointer;
+    transition:all .15s ease;
+  }
+  .moca-choice-btn:hover{border-color:var(--line-gold)!important;background:rgba(233,192,126,.12)!important}
+  .moca-choice-btn.active{
+    background:linear-gradient(140deg,var(--gold-hi),#d9a75f)!important;
+    color:#1b2a20!important;border-color:rgba(255,240,205,.75)!important;
+  }
+  .moca-input{
+    width:100%;min-height:48px;padding:10px 14px;border-radius:12px;
+    background:rgba(7,19,14,.82);border:1px solid rgba(180,214,180,.28);
+    color:#fff;font-size:17px;font-weight:800;
+    user-select:text;-webkit-user-select:text;
+  }
+  .moca-input:focus{outline:none;border-color:var(--gold-hi);box-shadow:0 0 0 3px rgba(233,192,126,.18)}
+  .moca-sub-card{
+    background:rgba(7,19,14,.52);border:1px solid var(--line);border-radius:16px;
+    padding:16px 18px;display:flex;flex-direction:column;gap:10px;
+  }
+  .moca-serial-row{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;
+  }
+  @media(max-width:560px){.moca-serial-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .clock-canvas-wrap{
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  #mocaClockCanvas{
+    width:320px;max-width:100%;aspect-ratio:1/1;
+    background:#fffdf7;border:3px solid var(--gold);border-radius:18px;
+    touch-action:none;cursor:crosshair;box-shadow:0 12px 30px rgba(0,0,0,.4);
+  }
+  .moca-rubric-label{
+    display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;
+    background:rgba(7,19,14,.62);border:1px solid var(--line);cursor:pointer;font-size:13.5px;color:#e2e8f0;
+  }
+  .moca-rubric-label input{width:20px;height:20px;margin-top:2px;accent-color:#e9c07e;flex-shrink:0}
+  .moca-digit-flash{
+    font-family:ui-monospace,Consolas,monospace;font-size:28px;font-weight:900;letter-spacing:.22em;
+    text-align:center;padding:16px;border-radius:14px;
+    background:rgba(14,165,233,.12);border:1px solid rgba(56,189,248,.4);color:#7dd3fc;
+  }
+  .clinician-box{
+    background:rgba(7,19,14,.58);border:1px dashed rgba(233,192,126,.38);border-radius:16px;
+    padding:14px 16px;
+  }
+  .clinician-box summary{cursor:pointer;font-weight:800;color:var(--gold-hi);font-size:13.5px}
+  .clinician-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:12px;
+  }
+  .clinician-grid label{display:block;font-size:11.5px;font-weight:700;color:var(--gold);margin-bottom:4px}
+  .clinician-grid input,.clinician-grid select{
+    width:100%;height:42px;padding:8px 11px;border-radius:10px;
+    background:rgba(7,19,14,.85);border:1px solid rgba(180,214,180,.24);color:#f1f5f9;font-size:13.5px;
+    user-select:text;-webkit-user-select:text;
+  }
+  .moca-report-panel{
+    background:linear-gradient(160deg,rgba(24,52,43,.95),rgba(13,28,22,.96))!important;
+    border:1px solid rgba(99,214,171,.42)!important;
+    border-radius:var(--r)!important;padding:20px 22px;box-shadow:var(--sh-sm);
+  }
+  .moca-kpi-row{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px;
+  }
+  .moca-kpi-box{
+    background:rgba(7,19,14,.72);border:1px solid var(--line);border-radius:13px;padding:12px;
+  }
+  .moca-kpi-box .mk-label{font-size:11px;color:var(--muted);font-weight:700}
+  .moca-kpi-box .mk-val{font-family:ui-monospace,Consolas,monospace;font-size:19px;font-weight:900;color:var(--gold-hi);margin-top:2px}
+  .moca-kpi-box .mk-sub{font-size:10.5px;color:#94a3b8;margin-top:2px}
+  .moca-clock-thumb{
+    width:130px;height:130px;border-radius:12px;border:2px solid var(--gold);background:#fffdf7;object-fit:contain;
+  }
+  .vigilance-strip{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;
+    background:rgba(7,19,14,.72);border:1px solid var(--line);border-radius:14px;
+  }
+  .vigilance-chip{
+    padding:7px 11px;border-radius:10px;font-size:14px;font-weight:800;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#f8fafc;
+  }
   </style>
+
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
 <noscript><p style="padding:24px;background:#fff;color:#000">請用已啟用 JavaScript 的瀏覽器開啟此網頁。</p></noscript>
@@ -1182,8 +1334,8 @@
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-black text-lg">茶</div>
         <div>
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">點心茶樓反應挑戰 <span class="text-xs font-semibold text-teal-400 ml-1">研究版 v4.1</span></h1>
-          <p class="text-[11px] text-slate-400">逐題儲存每次反應速度分佈 · 個人化可視化統計圖與詳細數據</p>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">點心茶樓反應挑戰 <span class="text-xs font-semibold text-teal-400 ml-1">v5.0</span></h1>
+          <p class="text-[11px] text-slate-400">反應挑戰 ＋ 粵語認知小測</p>
         </div>
       </div>
 
@@ -1252,47 +1404,40 @@
           </div>
         </div>
 
+        <div id="webviewWarnBanner" class="hidden webview-warn-banner">
+          <span>⚠️ 偵測到你正在使用微信 / Instagram / Facebook 內置瀏覽器，可能影響毫秒計時精準度。建議按右上角選單選擇「在 Safari / Chrome 開啟」。</span>
+          <button id="btnDismissWebviewWarn" type="button" class="secondary" style="min-height:32px;padding:4px 10px;font-size:11.5px">知道了</button>
+        </div>
+
         <div class="section-heading">
-          <h3>請選擇模式（正式研究版 或 練習模式）</h3>
-          <span>音效全程開啟 · 系統自動記錄每次點按反應速度分佈</span>
+          <h3>請選擇模式</h3>
+          <span>音效已開啟</span>
         </div>
 
         <div class="mode-select-grid">
           <div class="mode-card formal-card">
             <div>
-              <span class="mode-badge formal">★ 正式挑戰 · 研究標準版</span>
-              <h3>正式模式（研究版 · 251 次）</h3>
-              <p class="mt-2">依序完成四道點心關卡（共 251 次，含記憶關第 1 籠暖身）。完成後自動生成你的個人化反應速度分佈統計圖、詳細分位數統計表，並自動上傳研究數據。</p>
-              <div class="mode-meta-list mt-4">
-                <span>第 1 關 10 次</span>
-                <span>第 2 關 60 次</span>
-                <span>第 3 關 100 次</span>
-                <span>第 4 關 81 次</span>
-              </div>
+              <span class="mode-badge formal">★ 正式模式</span>
+              <h3>正式模式</h3>
+              <p class="mt-2">先完成點心反應挑戰，完成後自動進入粵語認知小測並生成個人報告。</p>
             </div>
-            <button id="btnStartFullGame" class="primary w-full" type="button" aria-label="開始正式研究版四關挑戰">開始正式模式（251 次） <span>↗</span></button>
+            <button id="btnStartFullGame" class="primary w-full" type="button" aria-label="開始正式模式">開始正式模式 <span>↗</span></button>
           </div>
 
           <div class="mode-card">
             <div>
-              <span class="mode-badge practice">⚡ 熟悉玩法 · 最少試次</span>
-              <h3>練習模式（體驗版 · 32 次）</h3>
-              <p class="mt-2">以最少次數（共 32 次）快速體驗全部四關規則與按鍵操作。練習數據不會計入正式研究成績或上傳雲端，完成後可立即進入正式模式。</p>
-              <div class="mode-meta-list mt-4">
-                <span>第 1 關 4 次</span>
-                <span>第 2 關 10 次</span>
-                <span>第 3 關 10 次</span>
-                <span>第 4 關 8 次</span>
-              </div>
+              <span class="mode-badge practice">⚡ 練習模式</span>
+              <h3>練習模式</h3>
+              <p class="mt-2">快速熟悉玩法與按鍵操作，練習成績不會記錄或上傳。</p>
             </div>
-            <button id="btnPractice" type="button" class="secondary w-full" style="min-height:50px;font-weight:800;font-size:15px;border-color:rgba(99,214,171,.45)!important;background:rgba(63,154,118,.18)!important">開始練習模式（32 次） ↗</button>
+            <button id="btnPractice" type="button" class="secondary w-full" style="min-height:50px;font-weight:800;font-size:15px;border-color:rgba(99,214,171,.45)!important;background:rgba(63,154,118,.18)!important">開始練習模式 ↗</button>
           </div>
         </div>
 
-        <div class="section-heading"><h3>四道點心關卡簡介</h3><span>由第 1 關順序進行至第 4 關</span></div>
-        <div class="course-grid"><article><span class="course-number">01 / 反應</span><span class="course-icon">♨</span><h3>蒸籠出爐</h3><p>白色蒸籠一出現，<br>立即點按綠色大鍵。</p></article><article><span class="course-number">02 / 選擇</span><span class="course-icon blue">◯ ▣</span><h3>奉茶與蝦餃</h3><p>藍色茗茶點左邊，<br>橙色蝦餃點右邊。</p></article><article><span class="course-number">03 / 抑制</span><span class="course-icon green">● △</span><h3>揀選靚點心</h3><p>綠色點心立即按，<br>紅色警告忍住不按。</p></article><article><span class="course-number">04 / 記憶</span><span class="course-icon purple">◇ ◇</span><h3>點心連連看</h3><p>與上一籠相同按綠色左鍵，<br>不同按紅色右鍵。</p></article></div>
-        <div class="history-panel"><div class="section-heading"><h3>最近的正式挑戰紀錄（本機保存最多 30 場）</h3><button id="btnClearHistory" type="button" class="text-button">清除本機成績</button></div><div id="historyList"></div><p class="tiny">每場正式挑戰的逐題反應時間序列均完整儲存在此瀏覽器；完成後亦可按「匯出逐題反應 CSV」備份。</p></div>
-        <footer>點心茶樓 · 認知與反應分佈挑戰研究系統（研究版 v4.1）。</footer>
+        <div class="section-heading"><h3>點心挑戰簡介</h3></div>
+        <div class="course-grid"><article><span class="course-number">反應</span><span class="course-icon">♨</span><h3>蒸籠出爐</h3><p>白色蒸籠一出現，<br>立即點按綠色大鍵。</p></article><article><span class="course-number">選擇</span><span class="course-icon blue">◯ ▣</span><h3>奉茶與蝦餃</h3><p>藍色茗茶點左邊，<br>橙色蝦餃點右邊。</p></article><article><span class="course-number">抑制</span><span class="course-icon green">● △</span><h3>揀選靚點心</h3><p>綠色點心立即按，<br>紅色警告忍住不按。</p></article><article><span class="course-number">記憶</span><span class="course-icon purple">◇ ◇</span><h3>點心連連看</h3><p>與上一籠相同按綠色左鍵，<br>不同按紅色右鍵。</p></article></div>
+        <div class="history-panel"><div class="section-heading"><h3>最近的挑戰紀錄</h3><button id="btnClearHistory" type="button" class="text-button">清除本機成績</button></div><div id="historyList"></div><p class="tiny">本機自動保存挑戰紀錄。</p></div>
+        <footer>點心茶樓（僅作參考，非醫療診斷 · Not a Diagnosis）。</footer>
       </div>
     </section>
 
@@ -1339,6 +1484,272 @@
       </div>
     </section>
 
+    <!-- VIEW 2B: MoCA-ALIGNED CANTONESE COGNITIVE CHECK (~3-4 min, 20 pts) -->
+    <section id="viewMoCA" class="hidden flex-col gap-4">
+      <div class="moca-shell">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-700">
+          <div>
+            <span class="eyebrow">COGNITIVE CHECK · 認知小測</span>
+            <h2 class="text-xl font-black text-white mt-0.5">點心茶樓 · 粵語認知小測</h2>
+            <p class="text-xs text-slate-300 mt-1">僅作科研參考，非醫療診斷（Not a Diagnosis）</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="mocaSetBadge" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-amber-300">隨機詞庫</span>
+            <button id="btnMoCASkipToReport" type="button" class="secondary hidden" style="min-height:36px;padding:6px 12px;font-size:12px">先略過，直接睇報告</button>
+            <button id="btnMoCAExit" type="button" class="secondary" style="min-height:36px;padding:6px 12px;font-size:12px">返回首頁</button>
+          </div>
+        </div>
+
+        <div id="mocaFollowRTBanner" class="hidden fb-done-banner">
+          <span>✅ 反應挑戰已完成！請繼續完成認知小測。</span>
+        </div>
+
+        <!-- 5-Step Progress Indicator -->
+        <div class="moca-stepper" id="mocaStepper">
+          <div class="moca-step-dot active" data-mstep="1">1. 五詞記憶</div>
+          <div class="moca-step-dot" data-mstep="2">2. 時間地點</div>
+          <div class="moca-step-dot" data-mstep="3">3. 計算專注</div>
+          <div class="moca-step-dot" data-mstep="4">4. 數位畫鐘</div>
+          <div class="moca-step-dot" data-mstep="5">5. 延遲回憶</div>
+        </div>
+
+        <!-- STEP 1: 5-Word Cantonese Memory Registration -->
+        <div id="mocaStep1" class="flex flex-col gap-4">
+          <div class="moca-sub-card">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-black text-amber-300">第 1 步：記住以下 5 個茶樓生活詞語</h3>
+              <div class="flex flex-wrap gap-2">
+                <button id="btnMoCASpeakWords" type="button" class="secondary" style="min-height:38px;padding:6px 12px;font-size:12.5px">🔊 廣東話朗讀一次</button>
+                <button id="btnMoCASwapSet" type="button" class="secondary" style="min-height:38px;padding:6px 12px;font-size:12px">🔄 換一組隨機詞語</button>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">請慢慢讀出並記住這 5 個詞語，<strong>幾分鐘後（第 5 步）會再問你</strong>。每記住一個詞語，請輕點該張卡片作確認：</p>
+            <div id="mocaWordCards" class="moca-word-grid mt-2"></div>
+            <p id="mocaRegProgress" class="text-xs text-emerald-300 font-semibold mt-1">已點選確認：0 / 5 個詞語</p>
+          </div>
+          <div class="flex justify-end">
+            <button id="btnMoCAStep1Next" type="button" class="primary" style="min-height:48px;padding:10px 24px">我記住了，進入第 2 步 ↗</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Orientation (6 pts) -->
+        <div id="mocaStep2" class="hidden flex-col gap-4">
+          <div class="moca-sub-card">
+            <h3 class="text-base sm:text-lg font-black text-amber-300">第 2 步：時間與地點</h3>
+            <p class="text-xs text-slate-300">請憑直覺作答今日的時間與所在地區（毋須偷看日曆喔）：</p>
+
+            <div class="mt-2">
+              <span class="fb-group-label">1. 今年係邊一年？（年份，1 分）</span>
+              <div id="mocaOriYear" class="moca-choice-grid"></div>
+            </div>
+
+            <div class="mt-2">
+              <span class="fb-group-label">2. 而家係幾月？（月份，1 分）</span>
+              <div id="mocaOriMonth" class="moca-choice-grid"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+              <div>
+                <label class="fb-group-label" for="mocaOriDate">3. 今日係幾號？（1–31 日，1 分）</label>
+                <input id="mocaOriDate" class="moca-input" type="number" min="1" max="31" placeholder="輸入日期數字，如 15">
+              </div>
+              <div>
+                <span class="fb-group-label">4. 而家係咩時段？（1 分）</span>
+                <div id="mocaOriPeriod" class="moca-choice-grid">
+                  <button type="button" class="moca-choice-btn" data-val="morning">上午</button>
+                  <button type="button" class="moca-choice-btn" data-val="afternoon">下午</button>
+                  <button type="button" class="moca-choice-btn" data-val="evening">晚上</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-2">
+              <span class="fb-group-label">5. 今日係星期幾？（1 分）</span>
+              <div id="mocaOriWeekday" class="moca-choice-grid">
+                <button type="button" class="moca-choice-btn" data-val="0">星期日</button>
+                <button type="button" class="moca-choice-btn" data-val="1">星期一</button>
+                <button type="button" class="moca-choice-btn" data-val="2">星期二</button>
+                <button type="button" class="moca-choice-btn" data-val="3">星期三</button>
+                <button type="button" class="moca-choice-btn" data-val="4">星期四</button>
+                <button type="button" class="moca-choice-btn" data-val="5">星期五</button>
+                <button type="button" class="moca-choice-btn" data-val="6">星期六</button>
+              </div>
+            </div>
+
+            <div class="mt-2">
+              <span class="fb-group-label">6. 你而家身處邊度？（地點／城市，1 分）</span>
+              <div id="mocaOriCity" class="moca-choice-grid">
+                <button type="button" class="moca-choice-btn" data-val="HK">香港（港島／九龍／新界）</button>
+                <button type="button" class="moca-choice-btn" data-val="MO">澳門</button>
+                <button type="button" class="moca-choice-btn" data-val="CN">中國內地</button>
+                <button type="button" class="moca-choice-btn" data-val="OTHER">海外其他城市</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-between gap-2">
+            <button id="btnMoCAStep2Back" type="button" class="secondary">← 上一步</button>
+            <button id="btnMoCAStep2Next" type="button" class="primary" style="min-height:48px;padding:10px 24px">下一步：注意力與計算 ↗</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Attention, Serial 7s & Digit Span (6 pts) -->
+        <div id="mocaStep3" class="hidden flex-col gap-4">
+          <div class="moca-sub-card">
+            <h3 class="text-base sm:text-lg font-black text-amber-300">第 3 步：專注與心算</h3>
+
+            <!-- 3a: Randomized Serial +/- Calculation (3 pts) -->
+            <div>
+              <span id="mocaSerialPrompt" class="fb-group-label">A. 連續心算（共填 5 個數）</span>
+              <p id="mocaSerialSub" class="text-xs text-slate-400 mb-2">請依序心算並填入每一步的答案：</p>
+              <div class="moca-serial-row">
+                <div><label id="mocaS7Lbl1" class="text-[11px] text-slate-400">第 1 步 =</label><input id="mocaS7_1" class="moca-input" type="number" inputmode="numeric" placeholder="?"></div>
+                <div><label id="mocaS7Lbl2" class="text-[11px] text-slate-400">第 2 步 =</label><input id="mocaS7_2" class="moca-input" type="number" inputmode="numeric" placeholder="?"></div>
+                <div><label id="mocaS7Lbl3" class="text-[11px] text-slate-400">第 3 步 =</label><input id="mocaS7_3" class="moca-input" type="number" inputmode="numeric" placeholder="?"></div>
+                <div><label id="mocaS7Lbl4" class="text-[11px] text-slate-400">第 4 步 =</label><input id="mocaS7_4" class="moca-input" type="number" inputmode="numeric" placeholder="?"></div>
+                <div><label id="mocaS7Lbl5" class="text-[11px] text-slate-400">第 5 步 =</label><input id="mocaS7_5" class="moca-input" type="number" inputmode="numeric" placeholder="?"></div>
+              </div>
+            </div>
+
+            <!-- 3b: Digit Span Forward & Backward (2 pts) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3 pt-3 border-t border-slate-700">
+              <div class="flex flex-col gap-2">
+                <span class="fb-group-label">B1. 數字順背（1 分）</span>
+                <p class="text-xs text-slate-400">按「顯示數字」看 4 秒後會隱藏，請按<strong>相同順序</strong>輸入這 5 個數字：</p>
+                <div id="mocaDigitFwdBox" class="moca-digit-flash">• • • • •</div>
+                <button id="btnShowDigitFwd" type="button" class="secondary" style="min-height:40px;font-size:13px">👁️ 顯示 5 位數字（4 秒）</button>
+                <input id="mocaDigitFwdInput" class="moca-input" type="text" inputmode="numeric" maxlength="10" placeholder="按原順序輸入 5 位數字">
+              </div>
+              <div class="flex flex-col gap-2">
+                <span class="fb-group-label">B2. 數字倒背（1 分）</span>
+                <p class="text-xs text-slate-400">按「顯示數字」看 4 秒後會隱藏，請<strong>由尾到頭倒轉</strong>輸入這 3 個數字：</p>
+                <div id="mocaDigitBwdBox" class="moca-digit-flash">• • •</div>
+                <button id="btnShowDigitBwd" type="button" class="secondary" style="min-height:40px;font-size:13px">👁️ 顯示 3 位數字（4 秒）</button>
+                <input id="mocaDigitBwdInput" class="moca-input" type="text" inputmode="numeric" maxlength="6" placeholder="倒轉順序輸入 3 位數字">
+              </div>
+            </div>
+
+            <!-- 3c: Visual Attention / Target Counting (1 pt) -->
+            <div class="mt-3 pt-3 border-t border-slate-700">
+              <span id="mocaVigilancePrompt" class="fb-group-label">C. 茶樓專注辨識（1 分）：請問下面點心清單中，一共有幾多個指定點心？</span>
+              <div id="mocaVigilanceStrip" class="vigilance-strip my-2"></div>
+              <div id="mocaVigilanceChoices" class="moca-choice-grid">
+                <button type="button" class="moca-choice-btn" data-val="2">2 個</button>
+                <button type="button" class="moca-choice-btn" data-val="3">3 個</button>
+                <button type="button" class="moca-choice-btn" data-val="4">4 個</button>
+                <button type="button" class="moca-choice-btn" data-val="5">5 個</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-between gap-2">
+            <button id="btnMoCAStep3Back" type="button" class="secondary">← 上一步</button>
+            <button id="btnMoCAStep3Next" type="button" class="primary" style="min-height:48px;padding:10px 24px">下一步：數位畫鐘（選配） ↗</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Optional Digital Clock Drawing Canvas (3 pts + Kinematics) -->
+        <div id="mocaStep4" class="hidden flex-col gap-4">
+          <div class="moca-sub-card">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-black text-amber-300">第 4 步：畫鐘測驗（選配）</h3>
+              <button id="btnMoCASkipClock" type="button" class="secondary" style="min-height:36px;padding:6px 12px;font-size:12px">略過畫鐘，直接去第 5 步 →</button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">請用手指或觸控筆在下方白板<strong>畫一個圓形鐘面、寫上數字 1–12，並將指針畫在「十一點十分（11:10）」</strong>。系統會自動記錄下筆與停頓思考時間（in-air time）。</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start mt-1">
+              <div class="clock-canvas-wrap">
+                <canvas id="mocaClockCanvas" width="640" height="640" aria-label="數位畫鐘畫布"></canvas>
+                <div class="flex flex-wrap justify-center gap-2">
+                  <button id="btnClockUndo" type="button" class="secondary" style="min-height:38px;padding:6px 12px;font-size:12.5px">↩ 復原上一筆</button>
+                  <button id="btnClockClear" type="button" class="secondary" style="min-height:38px;padding:6px 12px;font-size:12.5px">🗑️ 清除重畫</button>
+                  <button id="btnClockGuideToggle" type="button" class="secondary" style="min-height:38px;padding:6px 12px;font-size:12.5px">⭕ 輔助虛線：關</button>
+                </div>
+                <p id="clockKinematicsLive" class="text-[11.5px] text-teal-300 font-mono">筆劃：0 筆 · 下筆 0 ms · 思考懸停 0 ms</p>
+              </div>
+
+              <div class="flex flex-col gap-2.5">
+                <span class="fb-group-label">畫鐘自評／研究員核對（每符合一項勾選 +1 分，共 3 分）：</span>
+                <label class="moca-rubric-label">
+                  <input type="checkbox" id="chkClockContour">
+                  <span><strong>1. 鐘面輪廓（+1 分）</strong>：畫出大致閉合圓形，沒有明顯缺口或變形。</span>
+                </label>
+                <label class="moca-rubric-label">
+                  <input type="checkbox" id="chkClockNumbers">
+                  <span><strong>2. 鐘面數字（+1 分）</strong>：數字 1–12 大致齊全且順時針排列在鐘面內正確象限。</span>
+                </label>
+                <label class="moca-rubric-label">
+                  <input type="checkbox" id="chkClockHands">
+                  <span><strong>3. 11:10 指針（+1 分）</strong>：兩支指針從中心伸出，短針指 11、長針指 2（10 分）。</span>
+                </label>
+                <div class="mt-1">
+                  <label class="fb-group-label" for="selectClockScorer">評分者身分</label>
+                  <select id="selectClockScorer" class="moca-input" style="min-height:42px;font-size:14px">
+                    <option value="self">受試者自評</option>
+                    <option value="researcher">研究員現場核對</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-between gap-2">
+            <button id="btnMoCAStep4Back" type="button" class="secondary">← 上一步</button>
+            <button id="btnMoCAStep4Next" type="button" class="primary" style="min-height:48px;padding:10px 24px">下一步：五詞延遲回憶 ↗</button>
+          </div>
+        </div>
+
+        <!-- STEP 5: 5-Word Delayed Recall (5 pts) + Recognition Check + Education Years -->
+        <div id="mocaStep5" class="hidden flex-col gap-4">
+          <div class="moca-sub-card">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-black text-amber-300">第 5 步：詞語回憶</h3>
+              <span id="mocaDelayTimerBadge" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-teal-300">距第 1 步已過：-- 秒</span>
+            </div>
+
+            <div>
+              <span class="fb-group-label">A. 自由回憶（計分 0–5 分）：請輸入（或由研究員協助輸入）第 1 步記住的 5 個詞語</span>
+              <div class="moca-serial-row mt-1">
+                <input id="mocaRecall1" class="moca-input" type="text" placeholder="詞語 1">
+                <input id="mocaRecall2" class="moca-input" type="text" placeholder="詞語 2">
+                <input id="mocaRecall3" class="moca-input" type="text" placeholder="詞語 3">
+                <input id="mocaRecall4" class="moca-input" type="text" placeholder="詞語 4">
+                <input id="mocaRecall5" class="moca-input" type="text" placeholder="詞語 5">
+              </div>
+              <details class="clinician-box mt-3">
+                <summary>🗣️ 如長者以口頭作答（不方便打字），研究員可按此直接勾選長者口述答對的詞語</summary>
+                <div id="mocaOralRecallChecks" class="flex flex-wrap gap-2 mt-2"></div>
+              </details>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-700">
+              <span class="fb-group-label">B. 詞語辨認輔助檢查（供研究區分提取 vs 編碼，獨立記錄 0–5 分，不疊加於自由回憶）：請選出剛才見過的 5 個詞語</span>
+              <div id="mocaRecogGrid" class="moca-choice-grid mt-2"></div>
+              <p id="mocaRecogCount" class="text-xs text-slate-400 mt-1">已選：0 / 5 個</p>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="fb-group-label" for="mocaEduYearsStep5">受教育總年數（選填；如 ≤6 年將另計教育校正分 +1）</label>
+                <input id="mocaEduYearsStep5" class="moca-input" type="number" min="0" max="30" placeholder="例如：6（小學）/ 12（中學）/ 16（大學）">
+              </div>
+              <div class="moca-disclaimer-pill flex items-center">
+                完成後系統會自動儲存結果並顯示個人報告（非醫療診斷）。
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-between gap-2">
+            <button id="btnMoCAStep5Back" type="button" class="secondary">← 上一步</button>
+            <div class="flex flex-wrap gap-2">
+              <button id="btnMoCAFinishAndPlay" type="button" class="secondary" style="min-height:48px;padding:10px 18px;font-weight:800">完成並進行反應挑戰</button>
+              <button id="btnMoCAFinishOnly" type="button" class="primary" style="min-height:48px;padding:10px 24px">完成並查看報告 ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- VIEW 3: PERSONALIZED VISUAL CHARTS ON TOP + STATISTICAL DATA BELOW -->
     <section id="viewReport" class="hidden flex-col gap-5">
       <!-- Top Session Banner -->
@@ -1353,7 +1764,7 @@
           <button id="btnUploadCloud" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950">☁️ 傳送結果給研究員</button>
           <button id="btnExportTrialsCSV" type="button" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-xs font-extrabold text-white">📥 匯出逐題反應 CSV</button>
           <button id="btnDownloadChartPNG" type="button" class="secondary" style="min-height:38px;padding:8px 12px;font-size:12px">🖼️ 下載統計圖 PNG</button>
-          <button id="btnReplayPractice" type="button" class="secondary hidden" style="min-height:40px;padding:9px 14px;font-size:12.5px">再練習一次（32 次）</button>
+          <button id="btnReplayPractice" type="button" class="secondary hidden" style="min-height:40px;padding:9px 14px;font-size:12.5px">再練習一次</button>
           <button id="btnPlayAgain" type="button" class="primary" style="min-height:40px;padding:9px 16px;font-size:13px">再玩一次 ↗</button>
         </div>
       </div>
@@ -1365,8 +1776,8 @@
         <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-700">
           <div>
             <span class="eyebrow">PLAYER FEEDBACK · 遊戲體驗回饋</span>
-            <h3 class="text-lg font-black mt-0.5">茶樓體驗回饋盒（獨立寫入資料庫 Feedback 分頁）</h3>
-            <p class="text-xs text-slate-300 mt-1">你的回饋會以本次挑戰編號連結，獨立傳送至研究資料庫（FYP data base）的 <strong>Feedback</strong> 分頁，不會影響主數據表（Sheet1）。</p>
+            <h3 class="text-lg font-black mt-0.5">遊戲體驗回饋</h3>
+            <p class="text-xs text-slate-300 mt-1">歡迎留下你的體驗評分與建議，幫助我們持續改善點心茶樓。</p>
           </div>
         </div>
 
@@ -1401,15 +1812,116 @@
             <label class="fb-group-label" for="fbInlineComment">3. 其他意見、建議或遊玩感受（選填，最多 1000 字）</label>
             <textarea id="fbInlineComment" class="fb-textarea" maxlength="1000" placeholder="例如：哪一關最難、介面或按鍵建議、視覺與節奏感受等..."></textarea>
             <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-              <span>提交後會自動寫入研究 Google Sheet 的 Feedback 分頁</span>
+              <span>所有欄位皆為選填</span>
               <span id="fbInlineCharCount">0 / 1000</span>
             </div>
           </div>
 
           <div class="fb-actions">
-            <button id="btnSubmitInlineFeedback" type="button" class="primary">送出回饋至 Feedback 分頁 ↗</button>
+            <button id="btnSubmitInlineFeedback" type="button" class="primary">送出回饋 ↗</button>
           </div>
         </div>
+      </div>
+
+      <!-- =================================================================
+           NEW v5.0: MoCA-ALIGNED COGNITIVE CHECK & CLINICIAN SCORE SUMMARY
+           ================================================================= -->
+      <div id="reportMoCACard" class="moca-report-panel">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-700">
+          <div>
+            <span class="eyebrow">MOCA-ALIGNED COGNITIVE MODULE · 認知小測與臨床對照摘要</span>
+            <h3 class="text-lg font-black text-white mt-0.5">MoCA 對應粵語認知小測 &amp; 紙本量表紀錄</h3>
+            <p class="text-xs text-slate-300 mt-1">僅作參考，非醫療診斷（Not a Diagnosis）。</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnReportStartMoCA" type="button" class="secondary" style="min-height:38px;padding:6px 12px;font-size:12px;font-weight:800;border-color:rgba(99,214,171,.5)!important">🧠 進行／重做認知小測</button>
+            <button id="btnUploadMoCACloud" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950">☁️ 同步認知小測</button>
+            <button id="btnExportMoCACSV" type="button" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-bold text-white">📥 匯出 MoCA CSV</button>
+            <button id="btnDownloadClockPNG" type="button" class="secondary hidden" style="min-height:36px;padding:6px 12px;font-size:12px">🕒 下載畫鐘 PNG</button>
+          </div>
+        </div>
+
+        <div id="reportMoCAEmpty" class="text-xs sm:text-sm text-slate-300 mt-3 p-4 rounded-xl bg-slate-900/70 border border-slate-700">
+          尚未完成內置「MoCA 對應認知小測」，亦未登記紙本 HK-MoCA／AD8 分數。點擊上方「🧠 進行／重做認知小測」或在下方展開登記紙本對照分數即可與本次反應時間數據綁定。
+        </div>
+
+        <div id="reportMoCAContent" class="hidden flex-col gap-3 mt-3">
+          <div class="moca-kpi-row">
+            <div class="moca-kpi-box">
+              <div class="mk-label">認知小測總分（原始／校正）</div>
+              <div id="rptMoCATotal" class="mk-val">-- / 20</div>
+              <div id="rptMoCATotalSub" class="mk-sub">教育年數：未填</div>
+            </div>
+            <div class="moca-kpi-box">
+              <div class="mk-label">時間與地點定向</div>
+              <div id="rptMoCAOri" class="mk-val">-- / 6</div>
+              <div id="rptMoCAOriSub" class="mk-sub">年・月・日・星期・時段・地點</div>
+            </div>
+            <div class="moca-kpi-box">
+              <div class="mk-label">注意力與計算</div>
+              <div id="rptMoCAAtt" class="mk-val">-- / 6</div>
+              <div id="rptMoCAAttSub" class="mk-sub">減7 · 順倒背 · 辨識</div>
+            </div>
+            <div class="moca-kpi-box">
+              <div class="mk-label">延遲自由回憶（辨認）</div>
+              <div id="rptMoCARecall" class="mk-val">-- / 5</div>
+              <div id="rptMoCARecallSub" class="mk-sub">辨認：--/5 · 延遲 --s</div>
+            </div>
+            <div class="moca-kpi-box">
+              <div class="mk-label">數位畫鐘（動力學）</div>
+              <div id="rptMoCAClock" class="mk-val">-- / 3</div>
+              <div id="rptMoCAClockSub" class="mk-sub">筆劃／下筆／懸停時間</div>
+            </div>
+            <div class="moca-kpi-box" style="border-color:rgba(233,192,126,.42)">
+              <div class="mk-label">紙本 HK-MoCA ／ AD8</div>
+              <div id="rptClinicianScore" class="mk-val">—</div>
+              <div id="rptClinicianSub" class="mk-sub">尚未登記紙本對照量表</div>
+            </div>
+          </div>
+
+          <div id="rptClockPreviewRow" class="hidden flex flex-wrap items-center gap-4 p-3 rounded-xl bg-slate-900/70 border border-slate-700">
+            <img id="rptClockThumb" class="moca-clock-thumb" alt="受試者數位畫鐘預覽">
+            <div class="text-xs text-slate-300 leading-relaxed" id="rptClockKinematicsDetail"></div>
+          </div>
+        </div>
+
+        <details id="reportClinicianBox" class="clinician-box mt-3">
+          <summary>📋 補填／修改研究員紙本 HK-MoCA ／ AD8 分數（與本場挑戰綁定）</summary>
+          <div class="clinician-grid">
+            <div>
+              <label for="rptEduYears">受教育年數</label>
+              <input id="rptEduYears" type="number" min="0" max="30" placeholder="例如：6 / 12">
+            </div>
+            <div>
+              <label for="rptClinicianType">紙本量表類型</label>
+              <select id="rptClinicianType">
+                <option value="none">未施測紙本量表</option>
+                <option value="hk_moca_30">HK-MoCA（30 分完整版）</option>
+                <option value="hk_moca_5min">HK-MoCA 5-Minute（30 分）</option>
+                <option value="moca_other">其他 MoCA 版本</option>
+              </select>
+            </div>
+            <div>
+              <label for="rptClinicianMoCA">紙本 HK-MoCA（0–30）</label>
+              <input id="rptClinicianMoCA" type="number" min="0" max="30" step="0.5" placeholder="0–30">
+            </div>
+            <div>
+              <label for="rptClinicianAD8">AD8 分數（0–8）</label>
+              <input id="rptClinicianAD8" type="number" min="0" max="8" step="1" placeholder="0–8">
+            </div>
+            <div>
+              <label for="rptClinicianDate">紙本施測日期</label>
+              <input id="rptClinicianDate" type="date">
+            </div>
+            <div>
+              <label for="rptClinicianNotes">備註</label>
+              <input id="rptClinicianNotes" type="text" maxlength="200" placeholder="選填備註">
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mt-3">
+            <button id="btnReportSaveClinician" type="button" class="primary" style="min-height:38px;padding:6px 16px;font-size:12.5px">💾 儲存並同步</button>
+          </div>
+        </details>
       </div>
 
       <!-- =================================================================
@@ -1648,7 +2160,7 @@
     <div class="feedback-modal-card">
       <span class="eyebrow">CHALLENGE COMPLETE · 挑戰完成回饋</span>
       <h2 id="fbModalTitle" class="text-xl font-black mt-1">感謝完成點心茶樓挑戰！</h2>
-      <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">你的認知挑戰數據已自動上傳！花 10 秒留下你的體驗回饋，我們會獨立記錄至研究資料庫的 <strong>Feedback 分頁</strong>。</p>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">你的挑戰紀錄已儲存！歡迎花幾秒留下體驗回饋，或直接查看個人報告。</p>
 
       <div class="fb-group">
         <span class="fb-group-label">1. 整體遊戲體驗評分（1–5 分）</span>
@@ -1695,7 +2207,7 @@
         </div>
         <button id="btnCloseInternalTest" type="button" class="secondary">✕ 關閉</button>
       </div>
-      <p class="text-xs text-slate-300 mt-2">正常玩家介面已固定為「研究一席 · 251 次」及「從容節奏」。此內部測試面板提供不同遊玩次數選擇與自由選關功能（開始前仍需先在首頁填妥年齡及性別）。</p>
+      <p class="text-xs text-slate-300 mt-2">正常玩家介面已固定為「精簡研究版 · 151 次」及「從容節奏」（另整合 MoCA 對應小測）。此內部測試面板保留 251 次原版與自由選關功能供對比驗證。</p>
       <div class="stage-rounds-row mt-4">
         <div>
           <label for="selectMode">測試挑戰份量（四關或單關共用）</label>
@@ -1704,10 +2216,11 @@
             <option value="short">小試身手 · 64 次</option>
             <option value="medium">日常挑戰 · 96 次</option>
             <option value="extended">進階挑戰 · 128 次</option>
+            <option value="research" selected>精簡研究版 · 151 次（v5.0 預設，含記憶暖身）</option>
             <option value="long">耐力挑戰 · 192 次</option>
-            <option value="research" selected>研究一席 · 251 次（含記憶暖身）</option>
+            <option value="research_251">原版研究一席 · 251 次（v4 完整對照）</option>
           </select>
-          <small id="modeHint">預設為研究一席（251 次）；可於此切換測試份量。</small>
+          <small id="modeHint">預設為精簡研究版（151 次）；可於此切換測試份量。</small>
         </div>
         <div>
           <label for="selectStageRounds">單關輪次 · 玩幾多回合</label>
@@ -1728,6 +2241,52 @@
         <button type="button" class="stage-choice" data-stage-choice="1" aria-label="只玩第 2 關：奉茶與蝦餃"><span class="stage-choice-no">02 / 選擇</span><span class="stage-choice-name">奉茶與蝦餃</span><small>藍茶按左、橙餃按右</small></button>
         <button type="button" class="stage-choice" data-stage-choice="2" aria-label="只玩第 3 關：揀選靚點心"><span class="stage-choice-no">03 / 抑制</span><span class="stage-choice-name">揀選靚點心</span><small>綠色按、紅色忍住</small></button>
         <button type="button" class="stage-choice" data-stage-choice="3" aria-label="只玩第 4 關：點心連連看"><span class="stage-choice-no">04 / 記憶</span><span class="stage-choice-name">點心連連看</span><small>記住上一籠再作答</small></button>
+      </div>
+
+      <!-- Researcher / Internal MoCA & Paper HK-MoCA Tools -->
+      <div class="mt-4 pt-4 border-t border-slate-700 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-emerald-300">🧠 認知小測獨立入口（僅供內部測試／單獨補測）：</span>
+          <button id="btnStartMoCAOnly" type="button" class="secondary" style="min-height:40px;padding:6px 14px;font-size:12.5px;font-weight:800;border-color:rgba(99,214,171,.5)!important">獨立進行認知小測 ↗</button>
+        </div>
+        <details id="lobbyClinicianBox" class="clinician-box">
+          <summary>📋 研究員專用：登記紙本 HK-MoCA ／ AD8 分數與教育年數（選填）</summary>
+          <div class="clinician-grid">
+            <div>
+              <label for="inputEduYears">受教育年數（年）</label>
+              <input id="inputEduYears" type="number" min="0" max="30" step="1" placeholder="例如：6 / 12 / 16">
+            </div>
+            <div>
+              <label for="selectClinicianMoCAType">紙本量表類型</label>
+              <select id="selectClinicianMoCAType">
+                <option value="none">未施測紙本量表</option>
+                <option value="hk_moca_30">HK-MoCA（30 分完整版）</option>
+                <option value="hk_moca_5min">HK-MoCA 5-Minute（30 分）</option>
+                <option value="moca_other">其他 MoCA 版本</option>
+              </select>
+            </div>
+            <div>
+              <label for="inputClinicianMoCAScore">紙本 HK-MoCA（0–30）</label>
+              <input id="inputClinicianMoCAScore" type="number" min="0" max="30" step="0.5" placeholder="例如：26">
+            </div>
+            <div>
+              <label for="inputClinicianAD8Score">AD8 分數（0–8）</label>
+              <input id="inputClinicianAD8Score" type="number" min="0" max="8" step="1" placeholder="例如：1">
+            </div>
+            <div>
+              <label for="inputClinicianTestDate">紙本施測日期</label>
+              <input id="inputClinicianTestDate" type="date">
+            </div>
+            <div>
+              <label for="inputClinicianNotes">備註</label>
+              <input id="inputClinicianNotes" type="text" maxlength="200" placeholder="選填備註">
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mt-3">
+            <button id="btnSaveClinicianMeta" type="button" class="secondary" style="min-height:38px;padding:6px 14px;font-size:12.5px;font-weight:800">💾 儲存對照量表資料</button>
+            <span id="clinicianSaveHint" class="text-[11.5px] text-emerald-300"></span>
+          </div>
+        </details>
       </div>
     </div>
   </div>
@@ -1920,7 +2479,7 @@
     let feedbackModalOpen = false;
     let feedbackDraft = { rating: null, difficulty: '', comment: '' };
     const heldKeys = new Set();
-    const VERSION = 'dimsum-research-4.1';
+    const VERSION = 'dimsum-research-5.0';
     const MAX_LOCAL_SESSIONS = 30;
 
     function getOrCreateParticipantId() {
@@ -1937,11 +2496,11 @@
     }
 
     const GENDER_LABELS = {male:'男', female:'女', other:'其他／自訂'};
-    const MODE_COUNTS = {quick:{s0:4,s1:10,s2:10,s3:8}, short:{s0:6,s1:20,s2:20,s3:18}, medium:{s0:8,s1:28,s2:32,s3:28}, extended:{s0:8,s1:40,s2:40,s3:40}, long:{s0:10,s1:54,s2:72,s3:56}, research:{s0:10,s1:60,s2:100,s3:81}};
-    const MODE_NAMES = {quick:'32次短版', short:'64次挑戰', medium:'96次挑戰', extended:'128次挑戰', long:'192次挑戰', research:'251次研究版'};
+    const MODE_COUNTS = {quick:{s0:4,s1:10,s2:10,s3:8}, short:{s0:6,s1:20,s2:20,s3:18}, medium:{s0:8,s1:28,s2:32,s3:28}, extended:{s0:8,s1:40,s2:40,s3:40}, research:{s0:10,s1:40,s2:60,s3:41}, long:{s0:10,s1:54,s2:72,s3:56}, research_251:{s0:10,s1:60,s2:100,s3:81}};
+    const MODE_NAMES = {quick:'練習模式', short:'短版挑戰', medium:'日常挑戰', extended:'進階挑戰', research:'正式模式', long:'耐力挑戰', research_251:'完整版 (251)'};
     const STAGE_NAMES = ['蒸籠出爐', '奉茶與蝦餃', '揀選靚點心', '點心連連看'];
     const STAGE_TITLES = ['蒸籠出爐（簡單反應 SRT）', '奉茶與蝦餃（雙選擇反應 CRT）', '揀選靚點心（Go / No-Go 抑制控制）', '點心連連看（視覺 1-Back 工作記憶）'];
-    const PACES = {fast:{feedback:80,isiMin:180,isiSpan:121}, standard:{feedback:180,isiMin:350,isiSpan:201}, relaxed:{feedback:350,isiMin:500,isiSpan:401}, research_fixed:{feedback:180,isiMin:500,isiSpan:401}};
+    const PACES = {fast:{feedback:80,isiMin:180,isiSpan:121}, standard:{feedback:180,isiMin:350,isiSpan:201}, relaxed:{feedback:220,isiMin:500,isiSpan:401}, research_fixed:{feedback:180,isiMin:500,isiSpan:401}};
     // 第 3 關（Go/No-Go）科學回神緩衝參數：
     // 1. 基礎隨機抖動凝視間隔 (ISI) 850–1250 ms（加 350 ms 回饋 = 1200–1600 ms RSI），符合 Go/No-Go 1000–1500 ms 最佳專注與防預期區間（Criaud & Boulinguez, 2013；Danielmeier & Ullsperger, 2011）
     // 2. 成功抑制 No-Go 後額外 +250 ms，讓抑制煞車與 NoGo-P3 消退（Wessel, 2018）
@@ -1953,6 +2512,32 @@
       postErrorBonusMs: 500
     };
     const fmtNumber = (value, digits = 1) => Number.isFinite(value) ? value.toFixed(digits) : '—';
+    function parseSafeDate(val) {
+      if (val instanceof Date) return val;
+      if (typeof val === 'string' && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(val.trim())) {
+        return new Date(val.trim().replace(' ', 'T') + '+08:00');
+      }
+      const d = new Date(val);
+      return Number.isNaN(d.getTime()) ? new Date() : d;
+    }
+    function formatHKTime(d = new Date()) {
+      const dt = d instanceof Date ? d : parseSafeDate(d);
+      try {
+        const parts = Object.fromEntries(
+          new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Hong_Kong',
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit',
+            hourCycle: 'h23'
+          }).formatToParts(dt).map(p => [p.type, p.value])
+        );
+        return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
+      } catch {
+        const hk = new Date(dt.getTime() + 8 * 3600000);
+        const pad = n => String(n).padStart(2, '0');
+        return `${hk.getUTCFullYear()}-${pad(hk.getUTCMonth() + 1)}-${pad(hk.getUTCDate())} ${pad(hk.getUTCHours())}:${pad(hk.getUTCMinutes())}:${pad(hk.getUTCSeconds())}`;
+      }
+    }
     function currentPace() { return PACES.relaxed; }
 
     function refreshSetup() {
@@ -2047,7 +2632,7 @@
     // =========================================================================
     function showView(viewId) {
       document.body.dataset.view = viewId;
-      ['viewHome', 'viewGame', 'viewReport'].forEach(id => {
+      ['viewHome', 'viewGame', 'viewMoCA', 'viewReport'].forEach(id => {
         const el = document.getElementById(id);
         if (id === viewId) {
           el.classList.remove('hidden');
@@ -2503,7 +3088,7 @@
         gng_valid_rt_n: gngClean.length,
         technical_invalid_n: allRecordedTrials.filter(t => t.technical_invalid).length,
         excluded_restart_n: allRecordedTrials.filter(t => t.excluded).length,
-        quality_status: practiceMode ? 'PRACTICE_ONLY' : isSingle ? `SINGLE_STAGE_${singleStageIdx + 1}` : gameConfig.mode !== 'research' ? 'DEMO_LENGTH' : interruptions ? 'INTERRUPTED_REVIEW' : gngClean.length < 30 || crtClean.length < 30 || matches.length < 20 || nonmatches.length < 45 ? 'INSUFFICIENT_TRIALS' : 'PILOT_COMPLETE',
+        quality_status: practiceMode ? 'PRACTICE_ONLY' : isSingle ? `SINGLE_STAGE_${singleStageIdx + 1}` : (gameConfig.mode !== 'research' && gameConfig.mode !== 'research_251') ? 'DEMO_LENGTH' : interruptions ? 'INTERRUPTED_REVIEW' : (gameConfig.mode === 'research_251' ? (gngClean.length < 30 || crtClean.length < 30 || matches.length < 20 || nonmatches.length < 45) : (gngClean.length < 30 || crtClean.length < 25 || matches.length < 10 || nonmatches.length < 22)) ? 'INSUFFICIENT_TRIALS' : 'PILOT_COMPLETE',
         clinical_status: 'NOT_CALIBRATED',
         qc_trim_pct: trimPct
       };
@@ -2513,7 +3098,7 @@
 
       clearTimers(); phase = 'finished'; trialActive = false;
       setResponseButtonsDisabled(false);
-      sessionMeta.finished = new Date().toISOString();
+      sessionMeta.finished = formatHKTime();
       dataSource = practiceMode ? 'practice' : 'measured';
       if (!practiceMode) {
         if (isSingle) {
@@ -2527,14 +3112,20 @@
         }
       }
       renderReportMetrics();
-      showView('viewReport');
       if (!practiceMode && isSingle) {
+        showView('viewReport');
         showResultDecision();
         showToast(`第 ${singleStageIdx + 1} 關完成！請選擇是否覆蓋上一次結果。`);
+      } else if (!practiceMode && !mocaState.completed) {
+        // 正式四關反應測試完成後，自動銜接 MoCA 對應認知小測（每次隨機出題）
+        openMoCAWizard(true);
+        showToast('✅ 反應挑戰完成！接下來請完成認知小測。');
       } else if (!practiceMode) {
+        showView('viewReport');
         openPostGameFeedbackModal();
-        showToast('四關完成！成績已上傳至 Sheet1，歡迎填寫簡短回饋。');
+        showToast('挑戰完成！歡迎填寫簡短回饋。');
       } else {
+        showView('viewReport');
         showToast('練習完成！已生成練習反應分佈圖，亦可於頁面上方留下回饋。');
       }
     }
@@ -3170,7 +3761,7 @@
       ctx.fillStyle = '#a9c0b1';
       ctx.font = '14px "Noto Sans TC", sans-serif';
       const subj = sessionMeta.subject_id || 'DEMO';
-      const when = sessionMeta.finished ? new Date(sessionMeta.finished).toLocaleString('zh-Hant') : new Date().toLocaleString('zh-Hant');
+      const when = sessionMeta.finished ? formatHKTime(sessionMeta.finished) : formatHKTime();
       ctx.fillText(`參加者：${subj} ｜ 年齡：${sessionMeta.age ?? '—'} ｜ 性別：${GENDER_LABELS[sessionMeta.gender] || '—'} ｜ 時間：${when} ｜ 非臨床診斷參考`, 36, 78);
 
       ctx.fillStyle = '#e9c07e';
@@ -3321,7 +3912,7 @@
       document.getElementById('reportContext').textContent = dataSource === 'empty'
         ? '先完成四關或單關挑戰，即可查看個人化反應分佈圖表與下方詳細統計數據。'
         : dataSource === 'demo'
-        ? '以下圖表與統計數據來自 251 題模擬反應序列範例（不會寫入本機挑戰紀錄或上傳雲端）。'
+        ? '以下圖表與統計數據來自模擬範例（不會儲存或上傳）。'
         : `${sessionMeta.subject_id} · ${scope} · ${practiceMode ? '練習，不存入成績' : (MODE_NAMES[gameConfig.mode] || gameConfig.mode)} · 已完整記錄 ${allRecordedTrials.length} 次逐題反應 · 暫停 ${interruptions} 次 · 提早點按 ${earlyTaps} 次 · 性別 ${GENDER_LABELS[sessionMeta.gender] || '未填'} · 質量標籤 ${m.quality_status || '—'}${saveNote}`;
 
       const disableExports = dataSource === 'empty';
@@ -3329,7 +3920,7 @@
       document.getElementById('btnExportTrialsCSV').disabled = disableExports;
       document.getElementById('btnDownloadChartPNG').disabled = disableExports;
       const uploadBtn = document.getElementById('btnUploadCloud');
-      if (uploadBtn) uploadBtn.disabled = disableExports || practiceMode || dataSource === 'demo';
+      if (uploadBtn) uploadBtn.disabled = (disableExports || practiceMode || dataSource === 'demo') && !hasMoCADataToUpload();
 
       document.getElementById('metricGNGSub').textContent = hasStage(2)
         ? `有效 Go RT：${m.gng_valid_rt_n ?? 0} 次（IIV 需 ≥30 次）`
@@ -3341,7 +3932,7 @@
       const playAgainBtn = document.getElementById('btnPlayAgain');
       if (playAgainBtn) {
         playAgainBtn.textContent = dataSource === 'practice'
-          ? '開始正式模式（251 次） ↗'
+          ? '開始正式模式 ↗'
           : (isSingle ? '再玩本關 ↗' : '再玩一次 ↗');
       }
 
@@ -3352,6 +3943,7 @@
         fbCard.classList.toggle('hidden', dataSource === 'empty' || dataSource === 'demo');
       }
       syncFeedbackControlsUI();
+      renderMoCAReportCard();
     }
 
     // =========================================================================
@@ -3400,7 +3992,36 @@
       nback_trial_rts_ms:'第4關 1-Back 每次有效反應時間序列 [JSON ms 陣列]',
       rt_percentiles_json:'各關卡分位數與分佈統計 (Min/P10/P25/P50/P75/P90/Max/IQR/CV) [JSON]',
       rt_histogram_50ms_json:'全場有效反應速度 50ms 分佈直方圖計數 [JSON]',
-      all_trials_timeseries_json:'全場逐題完整反應明細序列 (含每題毫秒、正誤與錯誤類別) [JSON]'
+      all_trials_timeseries_json:'全場逐題完整反應明細序列 (含每題毫秒、正誤與錯誤類別) [JSON]',
+      education_years:'受教育年數 [年]',
+      moca_completed:'是否完成 MoCA 對應小測',
+      moca_word_set:'認知小測題組 [A／B]',
+      moca_total_score:'MoCA 對應小測原始總分',
+      moca_max_score:'MoCA 對應小測滿分 [20 或 17(略過畫鐘)]',
+      moca_edu_adjusted_score:'MoCA 對應小測教育校正分 [≤6年+1]',
+      moca_orientation_score:'時間與地點定向分數 [0–6]',
+      moca_attention_score:'注意力與計算分數 [0–6]',
+      moca_serial_rule:'連續心算題目 [隨機加／減]',
+      moca_serial7_score:'連續心算分數 [0–3]',
+      moca_digit_fwd_ok:'數字順背正確 [1/0]',
+      moca_digit_bwd_ok:'數字倒背正確 [1/0]',
+      moca_vigilance_ok:'專注辨識正確 [1/0]',
+      moca_clock_skipped:'是否略過數位畫鐘',
+      moca_clock_score:'數位畫鐘評分 [0–3]',
+      moca_clock_strokes:'畫鐘筆劃數',
+      moca_clock_total_ms:'畫鐘總耗時 [ms]',
+      moca_clock_on_surface_ms:'畫鐘下筆時間 [ms]',
+      moca_clock_in_air_ms:'畫鐘懸停思考時間 [ms]',
+      moca_clock_in_air_ratio:'畫鐘懸停時間占比',
+      moca_clock_path_px:'畫鐘總筆劃長度 [px]',
+      moca_free_recall_score:'五詞延遲自由回憶分數 [0–5]',
+      moca_cued_recog_score:'五詞辨認輔助分數 [0–5]',
+      moca_recall_delay_sec:'記憶登錄至回憶延遲時間 [秒]',
+      clinician_moca_type:'紙本官方量表類型',
+      clinician_moca_score:'紙本官方 HK-MoCA 分數 [0–30]',
+      clinician_ad8_score:'紙本 AD8 自評分數 [0–8]',
+      clinician_test_date:'紙本施測日期',
+      clinician_notes:'研究員施測備註'
     };
     // Note: quality_status is NO LONGER omitted so researchers receive full QC status!
     const FEATURE_OMIT_KEYS = new Set(['clinical_status','evidence_review_date','context','context_json','clinical_validation','cortisol_used_in_model','biomarker_source']);
@@ -3497,7 +4118,7 @@
       return rawSubj.replace(/[\\/:*?"<>|\s]+/g, '_') || 'S001';
     }
     function formatSessionTimestamp() {
-      const tsDate = sessionMeta.finished ? new Date(sessionMeta.finished) : (sessionMeta.started ? new Date(sessionMeta.started) : new Date());
+      const tsDate = sessionMeta.finished ? parseSafeDate(sessionMeta.finished) : (sessionMeta.started ? parseSafeDate(sessionMeta.started) : new Date());
       const pad = n => String(n).padStart(2, '0');
       return `${tsDate.getFullYear()}-${pad(tsDate.getMonth() + 1)}-${pad(tsDate.getDate())}_${pad(tsDate.getHours())}-${pad(tsDate.getMinutes())}-${pad(tsDate.getSeconds())}`;
     }
@@ -3510,8 +4131,17 @@
 
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpeelNFCI7yJC9jb0uXKWnOI5wMVOGNHjVaU5k67azOk3l3ye6PfSE5tlE4CmXkNII/exec";
 
-    // Sheet1 只放純認知數據與逐題分佈，不混入 feedback_* 欄位
-    const SHEET1_EXCLUDE_FEEDBACK_KEYS = new Set(['feedback_submitted','feedback_submitted_at','feedback_rating','feedback_difficulty','feedback_comment','record_type','target_sheet']);
+    // Sheet1 只放純反應時間數據與逐題分佈，絕不混入 feedback_* 或 moca_* 欄位（確保原有 Sheet1 欄位零變動）
+    const SHEET1_EXCLUDE_FEEDBACK_KEYS = new Set([
+      'feedback_submitted','feedback_submitted_at','feedback_rating','feedback_difficulty','feedback_comment',
+      'record_type','target_sheet','education_years',
+      'moca_completed','moca_word_set','moca_total_score','moca_max_score','moca_edu_adjusted_score',
+      'moca_orientation_score','moca_attention_score','moca_serial_rule','moca_serial7_score','moca_digit_fwd_ok','moca_digit_bwd_ok','clock_png_base64',
+      'moca_vigilance_ok','moca_clock_skipped','moca_clock_score','moca_clock_strokes','moca_clock_total_ms',
+      'moca_clock_on_surface_ms','moca_clock_in_air_ms','moca_clock_in_air_ratio','moca_clock_path_px',
+      'moca_free_recall_score','moca_cued_recog_score','moca_recall_delay_sec',
+      'clinician_moca_type','clinician_moca_score','clinician_ad8_score','clinician_test_date','clinician_notes'
+    ]);
 
     function buildCloudSessionPayload() {
       const distExtras = buildDistributionPayloadExtras();
@@ -3534,14 +4164,14 @@
       const payload = buildCloudSessionPayload();
       sessionCloudUploaded = true;
 
-      showToast('正在自動上傳逐題反應分佈與統計至 Sheet1 研究資料庫...');
+      showToast('正在儲存挑戰結果...');
       fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       })
-      .then(() => showToast('✅ 逐題反應分佈與統計已自動寫入 Sheet1 資料庫！'))
+      .then(() => showToast('✅ 挑戰結果已自動儲存！'))
       .catch(err => {
         console.error('Upload error:', err);
         showToast('⚠️ 自動上傳失敗，請撳「匯出逐題反應 CSV」手動傳送。');
@@ -3564,20 +4194,20 @@
         device: currentDeviceMode,
         version: VERSION,
         game_finished_at: sessionMeta.finished || '',
-        feedback_submitted_at: sessionMeta.feedback_submitted_at || new Date().toISOString(),
+        feedback_submitted_at: sessionMeta.feedback_submitted_at || formatHKTime(),
         feedback_rating: sessionMeta.feedback_rating ?? '',
         feedback_difficulty: diffCode,
         feedback_difficulty_zh: FB_DIFF_LABELS[diffCode] || '',
         feedback_comment: sessionMeta.feedback_comment ?? ''
       };
-      showToast('正在送出遊戲回饋至 Feedback 分頁...');
+      showToast('正在送出回饋...');
       fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       })
-      .then(() => showToast('✅ 感謝回饋！已送出至研究資料庫的 Feedback 分頁。'))
+      .then(() => showToast('✅ 感謝你的回饋！'))
       .catch(err => {
         console.error('Feedback upload error:', err);
         showToast('⚠️ 回饋傳送失敗，請稍後再試或使用匯出 CSV 功能。');
@@ -3641,7 +4271,7 @@
           const parts = [];
           if (sessionMeta.feedback_rating) parts.push(`評分 ${sessionMeta.feedback_rating}★`);
           if (sessionMeta.feedback_difficulty) parts.push(`難度：${FB_DIFF_LABELS[sessionMeta.feedback_difficulty] || sessionMeta.feedback_difficulty}`);
-          doneSummary.textContent = `✅ 已收到你的回饋並已寫入資料庫 Feedback 分頁${parts.length ? '（' + parts.join(' · ') + '）' : ''}！`;
+          doneSummary.textContent = `✅ 已收到你的回饋${parts.length ? '（' + parts.join(' · ') + '）' : ''}！`;
         }
       }
     }
@@ -3667,7 +4297,7 @@
 
     function applyFeedbackToSession(submitted) {
       sessionMeta.feedback_submitted = !!submitted;
-      sessionMeta.feedback_submitted_at = submitted ? new Date().toISOString() : '';
+      sessionMeta.feedback_submitted_at = submitted ? formatHKTime() : '';
       sessionMeta.feedback_rating = submitted ? (feedbackDraft.rating ? Number(feedbackDraft.rating) : '') : '';
       sessionMeta.feedback_difficulty = submitted ? (feedbackDraft.difficulty || '') : '';
       sessionMeta.feedback_comment = submitted ? (feedbackDraft.comment || '').trim() : '';
@@ -3709,7 +4339,7 @@
     function generateDemoSyntheticSession() {
       clearPendingResult(); singleStageIdx = null;
       stopGame(); dataSource = 'demo'; practiceMode = false;
-      sessionMeta = { id: 'DEMO-PREVIEW', subject_id: 'DEMO-PREVIEW', age: 23, gender: 'male', mode: 'research', version: VERSION, run_type: 'demo', started: new Date().toISOString(), finished: new Date().toISOString() };
+      sessionMeta = { id: 'DEMO-PREVIEW', subject_id: 'DEMO-PREVIEW', age: 23, gender: 'male', mode: 'research', version: VERSION, run_type: 'demo', started: formatHKTime(), finished: formatHKTime() };
       rngState = 20261222;
       const sampleLogNorm = (base, spread) => {
         const u1 = Math.max(1e-4, seededRandom()), u2 = seededRandom();
@@ -3719,14 +4349,14 @@
       const demoTrials = [];
       // Stage 0: 10 SRT
       for (let i = 1; i <= 10; i++) demoTrials.push({ stage:'Stage0_SRT', trial_num:i, stimulus:'steamer', expected:'single', actual:'single', rt_ms:sampleLogNorm(285, 0.13), correct:1, error_type:'None', is_first:false, technical_invalid:false, excluded:false });
-      // Stage 1: 60 CRT
-      for (let i = 1; i <= 60; i++) {
+      // Stage 1: 40 CRT
+      for (let i = 1; i <= 40; i++) {
         const isBlue = i % 2 === 0;
         const ok = seededRandom() > 0.04;
         demoTrials.push({ stage:'Stage1_CRT', trial_num:i, stimulus:isBlue?'blueCup':'orangeHarGow', expected:isBlue?'left':'right', actual:ok?(isBlue?'left':'right'):(isBlue?'right':'left'), rt_ms:sampleLogNorm(398, 0.16), correct:ok?1:0, error_type:ok?'None':'Choice_Mismatch', is_first:false, technical_invalid:false, excluded:false });
       }
-      // Stage 2: 100 Go/No-Go
-      for (let i = 1; i <= 100; i++) {
+      // Stage 2: 60 Go/No-Go
+      for (let i = 1; i <= 60; i++) {
         const isNoGo = (i % 10 === 3 || i % 10 === 7 || i % 10 === 9);
         if (!isNoGo) {
           demoTrials.push({ stage:'Stage2_GoNoGo', trial_num:i, stimulus:'greenGo', expected:'single', actual:'single', rt_ms:sampleLogNorm(366, 0.18), correct:1, error_type:'None', is_first:false, technical_invalid:false, excluded:false });
@@ -3735,9 +4365,9 @@
           demoTrials.push({ stage:'Stage2_GoNoGo', trial_num:i, stimulus:'redNoGo', expected:'none', actual:comm?'single':'timeout', rt_ms:comm?sampleLogNorm(310, 0.15):null, correct:comm?0:1, error_type:comm?'Commission_Error':'None_CorrectInhibition', is_first:false, technical_invalid:false, excluded:false });
         }
       }
-      // Stage 3: 81 1-Back
+      // Stage 3: 41 1-Back
       const pool = ['itemTeapot', 'itemBun', 'itemSiuMai', 'itemTart'];
-      for (let i = 1; i <= 81; i++) {
+      for (let i = 1; i <= 41; i++) {
         if (i === 1) {
           demoTrials.push({ stage:'Stage3_1Back', trial_num:1, stimulus:'itemTeapot', expected:'none', actual:'timeout', rt_ms:null, correct:1, error_type:'Warmup', is_first:true, technical_invalid:false, excluded:false });
         } else {
@@ -3755,7 +4385,7 @@
         crt_mean_ms: st.s1.mean, crt_sd_ms: st.s1.sd, crt_acc_pct: 96.7,
         gng_median_ms: st.s2.p50, gng_iiv_cv_pct: st.s2.cv_pct, gng_commission_pct: 6.7, gng_omission_pct: 0,
         nback_median_ms: st.s3.p50, nback_acc_pct: 87.5, nback_balanced_acc_pct: 86.8,
-        gng_valid_rt_n: st.s2.n, nback_match_n: 26, nback_nonmatch_n: 54,
+        gng_valid_rt_n: st.s2.n, nback_match_n: 13, nback_nonmatch_n: 27,
         technical_invalid_n: 0, excluded_restart_n: 0, qc_trim_pct: 0.0,
         quality_status: 'SYNTHETIC_EXAMPLE', clinical_status: 'NOT_CALIBRATED'
       };
@@ -3763,7 +4393,7 @@
       syncVizFilterTabsUI();
       renderReportMetrics();
       showView('viewReport');
-      showToast('👁️ 已載入 251 題個人化範例反應分佈圖表（可互動懸停檢視單題反應）！');
+      showToast('👁️ 已載入個人化範例圖表！');
     }
 
     // =========================================================================
@@ -3873,7 +4503,7 @@
         const headerNav = document.getElementById('headerNavActions');
         headerNav.classList.remove('hidden');
         headerNav.classList.add('flex');
-        showToast('已登記資料！請選擇「正式模式（251 次）」或「練習模式（32 次）」。');
+        showToast('已登記資料！請選擇模式開始挑戰。');
         document.getElementById('btnStartFullGame').focus();
         return true;
       }
@@ -4053,14 +4683,14 @@
       window.addEventListener('keyup', e => heldKeys.delete(e.code));
 
       document.getElementById('btnUploadCloud')?.addEventListener('click', () => {
-        if (dataSource === 'empty' || practiceMode || dataSource === 'demo') return;
-        uploadResultToGoogleSheet();
+        uploadAllResultsToGoogleSheet();
       });
 
       document.getElementById('btnExportFeaturesCSV').addEventListener('click', () => {
         if (dataSource === 'empty') return;
         const distExtras = buildDistributionPayloadExtras();
-        const row = { ...sessionMeta, ...computedMetrics, data_source: dataSource, interruptions, early_taps: earlyTaps, ...distExtras };
+        const mocaFlat = getMoCAFlatFields();
+        const row = { ...sessionMeta, ...computedMetrics, data_source: dataSource, interruptions, early_taps: earlyTaps, ...mocaFlat, ...distExtras };
         const keys = Object.keys(row).filter(k => !FEATURE_OMIT_KEYS.has(k));
         const lines = [keys.map(k => csvHeaderCell(k, FEATURE_FIELD_LABELS)).join(','), keys.map(k => csvValueCell(row[k])).join(',')];
         const exportFilename = `${getSafeSubjectSlug()}_${formatSessionTimestamp()}_distribution_summary.csv`;
@@ -4163,10 +4793,18 @@
       computedDistributions = null;
       interruptions = 0; earlyTaps = 0; allRecordedTrials = []; auditEvents = []; stageAttempt = 1;
       lastStage2Outcome = null; sessionCloudUploaded = false; clearBiomarkers();
+      if (!practice && singleStageIdx === null) {
+        const keepClin = { ...mocaState.clinician };
+        const keepEdu = mocaState.education_years;
+        mocaState = createFreshMoCAState();
+        mocaState.clinician = keepClin;
+        mocaState.education_years = keepEdu;
+        updateLobbyMoCABadge();
+      }
       sessionMeta = {
         id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7),
         subject_id: nameVal, gender: genderVal, age: ageNum, mode: chosenMode, stage_trials: stageCount,
-        started: new Date().toISOString(),
+        started: formatHKTime(),
         run_type: singleStageIdx !== null ? 'single_stage' : 'full_sequence',
         stage_index: singleStageIdx,
         stage_label: singleStageIdx !== null ? STAGE_NAMES[singleStageIdx] : null,
@@ -4182,7 +4820,7 @@
       sessionMeta.timing_basis = 'performance_now_handler_minus_DOM_update'; sessionMeta.device = currentDeviceMode; sessionMeta.fps = measuredFPS;
       sessionMeta.context = readContext(); sessionMeta.seed = (crypto.getRandomValues(new Uint32Array(1))[0] || 1); rngState = sessionMeta.seed;
       sessionMeta.user_agent = navigator.userAgent; sessionMeta.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      document.getElementById('sessionLabel').textContent = practice ? '練習模式（32 次） · 不儲存正式成績' : singleStageIdx !== null ? `單關挑戰 · 第 ${singleStageIdx + 1} 關 · ${stageCount} 次` : '正式模式（研究版 · 251 次）';
+      document.getElementById('sessionLabel').textContent = practice ? '練習模式' : singleStageIdx !== null ? `單關挑戰 · ${STAGE_NAMES[singleStageIdx]}` : '正式模式';
       document.getElementById('gameLastRT').textContent = '上次反應：—';
       document.getElementById('gameProgressBar').style.width = '0%';
       lastViewportWidth = window.innerWidth;
@@ -4224,10 +4862,11 @@
     function makeHistoryEntry() {
       const dist = computedDistributions || computeDistributionsFromTrials(allRecordedTrials);
       return {
-        meta: { ...sessionMeta, finished: new Date().toISOString(), device: currentDeviceMode, fps: measuredFPS, interruptions, earlyTaps },
+        meta: { ...sessionMeta, finished: sessionMeta.finished || formatHKTime(), device: currentDeviceMode, fps: measuredFPS, interruptions, earlyTaps },
         metrics: { ...computedMetrics },
         distributions: dist,
         biomarkers: biomarkerData(),
+        moca: cloneMoCAState(),
         audit: auditEvents.map(x => ({ ...x })),
         trials: allRecordedTrials.map(t => ({ ...t }))
       };
@@ -4259,7 +4898,7 @@
       const m = entry.meta || {};
       const isSingle = m.run_type === 'single_stage';
       const scope = isSingle ? `單關第 ${Number(m.stage_index) + 1} 關` : '四關順序';
-      const when = m.finished ? new Date(m.finished).toLocaleString('zh-Hant') : '時間不詳';
+      const when = m.finished ? formatHKTime(m.finished) : '時間不詳';
       return `${m.subject_id || 'S001'} · ${scope} · ${MODE_NAMES[m.mode] || m.mode || '—'} · ${when}`;
     }
 
@@ -4320,7 +4959,7 @@
       uploadResultToGoogleSheet();
       if (!silent) {
         openPostGameFeedbackModal();
-        showToast(mode === 'overwrite' ? '已覆蓋舊結果並上傳至 Sheet1；歡迎留下簡短回饋！' : '已另存新紀錄並上傳至 Sheet1；歡迎留下簡短回饋！');
+        showToast(mode === 'overwrite' ? '已覆蓋舊結果並儲存！' : '已另存新紀錄並儲存！');
       }
     }
 
@@ -4340,7 +4979,7 @@
         const scope = isSingle ? ` · 單關第 ${stageNo} 關` : ' · 四關順序';
         const trialCnt = Array.isArray(entry.trials) ? ` · 已存 ${entry.trials.length} 題反應` : '';
         const note = document.createElement('small');
-        note.textContent = new Date(entry.meta.finished).toLocaleString('zh-Hant') + ' · ' + (MODE_NAMES[entry.meta.mode] || entry.meta.mode) + scope + trialCnt;
+        note.textContent = formatHKTime(entry.meta.finished) + ' · ' + (MODE_NAMES[entry.meta.mode] || entry.meta.mode) + scope + trialCnt;
         info.append(name, note);
 
         let metricLabel = '選擇反應 P50', metricVal = entry.metrics.crt_median_ms;
@@ -4367,6 +5006,7 @@
             difficulty: entry.meta.feedback_difficulty || '',
             comment: entry.meta.feedback_comment || ''
           };
+          if (entry.moca) restoreMoCAState(entry.moca);
           auditEvents = entry.audit || [];
           computedMetrics = { ...entry.metrics };
           allRecordedTrials = entry.trials.map(t => ({ ...t }));
@@ -4395,8 +5035,1108 @@
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
+
+    // =========================================================================
+    // 10. v5.0 MoCA-Aligned Cantonese Cognitive Check (Follows RT Test + 52-Word Randomized Pool)
+    // =========================================================================
+    // 5 大互不重疊語義類別（共 52 個粵語常用詞彙，每次隨機各抽 1 題作目標 + 1 題作干擾項，逾 120,000 種組合）
+    const MOCA_WORD_POOL = [
+      {
+        category: '點心食物',
+        items: [
+          { w: '蝦餃', a: ['蝦餃','虾饺','虾角'] },
+          { w: '燒賣', a: ['燒賣','烧卖','烧麦'] },
+          { w: '叉燒包', a: ['叉燒包','叉烧包','叉燒','叉烧'] },
+          { w: '蛋撻', a: ['蛋撻','蛋挞','蛋塔'] },
+          { w: '腸粉', a: ['腸粉','肠粉'] },
+          { w: '鳳爪', a: ['鳳爪','凤爪'] },
+          { w: '蘿蔔糕', a: ['蘿蔔糕','萝卜糕'] },
+          { w: '馬拉糕', a: ['馬拉糕','马拉糕'] },
+          { w: '春卷', a: ['春卷','春捲'] },
+          { w: '糯米雞', a: ['糯米雞','糯米鸡'] },
+          { w: '流沙包', a: ['流沙包','奶黃包','奶黄包'] },
+          { w: '排骨', a: ['排骨','蒸排骨'] }
+        ]
+      },
+      {
+        category: '布料材質',
+        items: [
+          { w: '絲綢', a: ['絲綢','丝绸','絲紬'] },
+          { w: '棉被', a: ['棉被','被子'] },
+          { w: '麻布', a: ['麻布','亞麻','亚麻'] },
+          { w: '羊毛', a: ['羊毛','冷衫'] },
+          { w: '絨布', a: ['絨布','绒布','絲絨','丝绒'] },
+          { w: '牛仔布', a: ['牛仔布','牛仔'] },
+          { w: '毛巾', a: ['毛巾','面巾'] },
+          { w: '尼龍', a: ['尼龍','尼龙'] },
+          { w: '皮革', a: ['皮革','真皮'] },
+          { w: '竹蓆', a: ['竹蓆','竹席','涼蓆','凉席'] }
+        ]
+      },
+      {
+        category: '香港地點',
+        items: [
+          { w: '茶樓', a: ['茶樓','茶楼','酒樓','酒楼'] },
+          { w: '公園', a: ['公園','公园'] },
+          { w: '街市', a: ['街市','菜市場','菜市场'] },
+          { w: '醫院', a: ['醫院','医院'] },
+          { w: '圖書館', a: ['圖書館','图书馆'] },
+          { w: '碼頭', a: ['碼頭','码头'] },
+          { w: '戲院', a: ['戲院','戏院','電影院','电影院'] },
+          { w: '車站', a: ['車站','车站','港鐵站','地铁站'] },
+          { w: '郵局', a: ['郵局','邮局','郵政局'] },
+          { w: '學校', a: ['學校','学校'] }
+        ]
+      },
+      {
+        category: '花卉植物',
+        items: [
+          { w: '菊花', a: ['菊花','菊'] },
+          { w: '荷花', a: ['荷花','蓮花','莲花'] },
+          { w: '玫瑰', a: ['玫瑰','玫瑰花'] },
+          { w: '蘭花', a: ['蘭花','兰花'] },
+          { w: '百合', a: ['百合','百合花'] },
+          { w: '牡丹', a: ['牡丹','牡丹花'] },
+          { w: '茉莉', a: ['茉莉','茉莉花'] },
+          { w: '桃花', a: ['桃花','桃'] },
+          { w: '水仙', a: ['水仙','水仙花'] },
+          { w: '桂花', a: ['桂花','桂'] }
+        ]
+      },
+      {
+        category: '顏色寶石',
+        items: [
+          { w: '翡翠', a: ['翡翠','翠玉'] },
+          { w: '琥珀', a: ['琥珀'] },
+          { w: '珍珠', a: ['珍珠'] },
+          { w: '瑪瑙', a: ['瑪瑙','玛瑙'] },
+          { w: '紅寶石', a: ['紅寶石','红宝石','紅寶'] },
+          { w: '藍寶石', a: ['藍寶石','蓝宝石','藍寶'] },
+          { w: '象牙白', a: ['象牙白','米白','白色'] },
+          { w: '珊瑚紅', a: ['珊瑚紅','珊瑚红','珊瑚'] },
+          { w: '黃金', a: ['黃金','黄金','金色'] },
+          { w: '銀杏黃', a: ['銀杏黃','银杏黄','金黃'] }
+        ]
+      }
+    ];
+
+    const MOCA_VIGILANCE_ICONS = ['🦐 蝦餃', '🥟 燒賣', '🥚 蛋撻', '🧁 叉燒包', '🫖 茗茶'];
+
+    const CLINICIAN_MOCA_LABELS = {
+      none: '未施測紙本量表',
+      hk_moca_30: 'HK-MoCA (30分)',
+      hk_moca_5min: 'HK-MoCA 5-Min (30分)',
+      moca_other: '其他 MoCA 版本'
+    };
+
+    function cryptoRandInt(maxExclusive) {
+      try {
+        const arr = new Uint32Array(1);
+        crypto.getRandomValues(arr);
+        return arr[0] % maxExclusive;
+      } catch {
+        return Math.floor(Math.random() * maxExclusive);
+      }
+    }
+
+    function cryptoShuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = cryptoRandInt(i + 1);
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function generateRandomDigitSequence(len) {
+      const pool = ['1','2','3','4','5','6','7','8','9'];
+      for (let attempt = 0; attempt < 30; attempt++) {
+        const seq = cryptoShuffle(pool).slice(0, len).join('');
+        // Avoid trivial ascending/descending runs like 12345 or 543
+        let isMono = true;
+        for (let i = 1; i < seq.length; i++) {
+          if (Math.abs(Number(seq[i]) - Number(seq[i - 1])) !== 1) { isMono = false; break; }
+        }
+        if (!isMono) return seq;
+      }
+      return cryptoShuffle(pool).slice(0, len).join('');
+    }
+
+    function generateRandomMoCAForm() {
+      const targets = [];
+      const distractors = [];
+      const aliases = {};
+      MOCA_WORD_POOL.forEach(cat => {
+        const picks = cryptoShuffle(cat.items);
+        const t = picks[0];
+        const d = picks[1];
+        targets.push(t.w);
+        distractors.push(d.w);
+        aliases[t.w] = t.a;
+      });
+
+      const fwdDigits = generateRandomDigitSequence(5);
+      let bwdDigits = generateRandomDigitSequence(3);
+      if (fwdDigits.includes(bwdDigits)) bwdDigits = generateRandomDigitSequence(3);
+
+      // Randomize vigilance target icon & exact count (2, 3, 4, or 5 out of 12)
+      const targetIconIdx = cryptoRandInt(4); // pick among the 4 dim sum items
+      const vigilanceTarget = MOCA_VIGILANCE_ICONS[targetIconIdx];
+      const otherIcons = MOCA_VIGILANCE_ICONS.filter((_, idx) => idx !== targetIconIdx);
+      const vigilanceAns = 2 + cryptoRandInt(4); // 2, 3, 4, or 5
+      const strip = [];
+      for (let i = 0; i < vigilanceAns; i++) strip.push(vigilanceTarget);
+      for (let i = vigilanceAns; i < 12; i++) strip.push(otherIcons[cryptoRandInt(otherIcons.length)]);
+      const vigilance = cryptoShuffle(strip);
+
+      // Randomize Serial Calculation: randomly + or - with step 6, 7, or 8
+      const serialOp = cryptoRandInt(2) === 0 ? '-' : '+';
+      const serialSteps = [6, 7, 8];
+      const serialStep = serialSteps[cryptoRandInt(serialSteps.length)];
+      const subStarts = [100, 96, 92, 88, 85];
+      const addStarts = [12, 15, 18, 21, 24];
+      const serialStart = serialOp === '-'
+        ? subStarts[cryptoRandInt(subStarts.length)]
+        : addStarts[cryptoRandInt(addStarts.length)];
+
+      return {
+        id: 'RND-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+        targets,
+        distractors,
+        aliases,
+        recogOrder: cryptoShuffle([...targets, ...distractors]),
+        serialOp,
+        serialStart,
+        serialStep,
+        serialRule: `${serialStart}${serialOp}${serialStep}`,
+        fwdDigits,
+        bwdDigits,
+        vigilanceTarget,
+        vigilance,
+        vigilanceAns
+      };
+    }
+
+    let mocaFollowingRT = false;
+    let mocaCurrentStep = 1;
+    let mocaState = createFreshMoCAState();
+
+    function createFreshMoCAState() {
+      const form = generateRandomMoCAForm();
+      return {
+        moca_session_id: 'MOCA-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+        completed: false,
+        completed_at: '',
+        form: form,
+        word_set: form.targets.join('·'),
+        reg_started_at: null,
+        reg_confirmed: [false, false, false, false, false],
+        ori: { year: null, month: null, date: '', weekday: null, period: null, city: null },
+        ori_score: null,
+        serial7: ['', '', '', '', ''],
+        serial7_score: null,
+        digit_fwd_input: '',
+        digit_fwd_ok: null,
+        digit_bwd_input: '',
+        digit_bwd_ok: null,
+        vigilance_choice: null,
+        vigilance_ok: null,
+        attention_score: null,
+        clock_skipped: false,
+        clock_score: null,
+        clock_rubric: { contour: false, numbers: false, hands: false },
+        clock_scorer: 'self',
+        clock_strokes: [],
+        clock_kinematics: { stroke_count: 0, total_time_ms: 0, on_surface_ms: 0, in_air_ms: 0, in_air_ratio: 0, path_length_px: 0 },
+        clock_png: '',
+        recall_inputs: ['', '', '', '', ''],
+        oral_checks: [false, false, false, false, false],
+        recog_selected: [],
+        free_recall_score: null,
+        cued_recog_score: null,
+        recall_delay_sec: null,
+        total_score: null,
+        max_score: 20,
+        edu_adjusted_score: null,
+        education_years: '',
+        clinician: {
+          moca_type: 'none',
+          moca_score: '',
+          ad8_score: '',
+          test_date: '',
+          notes: ''
+        }
+      };
+    }
+
+    function cloneMoCAState() {
+      return JSON.parse(JSON.stringify({
+        ...mocaState,
+        clock_strokes: [] // omit raw point array from localStorage history to save quota; keep kinematics & png
+      }));
+    }
+
+    function restoreMoCAState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      const fresh = createFreshMoCAState();
+      mocaState = {
+        ...fresh,
+        ...saved,
+        form: saved.form || fresh.form,
+        clinician: { ...fresh.clinician, ...(saved.clinician || {}) }
+      };
+      syncClinicianInputsFromState();
+      updateLobbyMoCABadge();
+    }
+
+    function getMoCAFlatFields() {
+      const k = mocaState.clock_kinematics || {};
+      const c = mocaState.clinician || {};
+      return {
+        education_years: mocaState.education_years === '' ? '' : Number(mocaState.education_years),
+        moca_completed: !!mocaState.completed,
+        moca_word_set: mocaState.completed ? (mocaState.word_set || '') : '',
+        moca_total_score: mocaState.completed ? mocaState.total_score : '',
+        moca_max_score: mocaState.completed ? mocaState.max_score : '',
+        moca_edu_adjusted_score: mocaState.completed ? mocaState.edu_adjusted_score : '',
+        moca_orientation_score: mocaState.completed ? mocaState.ori_score : '',
+        moca_attention_score: mocaState.completed ? mocaState.attention_score : '',
+        moca_serial_rule: mocaState.completed ? (mocaState.form?.serialRule || '') : '',
+        moca_serial7_score: mocaState.completed ? mocaState.serial7_score : '',
+        moca_digit_fwd_ok: mocaState.completed ? (mocaState.digit_fwd_ok ? 1 : 0) : '',
+        moca_digit_bwd_ok: mocaState.completed ? (mocaState.digit_bwd_ok ? 1 : 0) : '',
+        moca_vigilance_ok: mocaState.completed ? (mocaState.vigilance_ok ? 1 : 0) : '',
+        moca_clock_skipped: mocaState.completed ? !!mocaState.clock_skipped : '',
+        moca_clock_score: mocaState.completed && !mocaState.clock_skipped ? mocaState.clock_score : '',
+        moca_clock_strokes: mocaState.completed && !mocaState.clock_skipped ? (k.stroke_count || 0) : '',
+        moca_clock_total_ms: mocaState.completed && !mocaState.clock_skipped ? Math.round(k.total_time_ms || 0) : '',
+        moca_clock_on_surface_ms: mocaState.completed && !mocaState.clock_skipped ? Math.round(k.on_surface_ms || 0) : '',
+        moca_clock_in_air_ms: mocaState.completed && !mocaState.clock_skipped ? Math.round(k.in_air_ms || 0) : '',
+        moca_clock_in_air_ratio: mocaState.completed && !mocaState.clock_skipped ? +(k.in_air_ratio || 0).toFixed(3) : '',
+        moca_clock_path_px: mocaState.completed && !mocaState.clock_skipped ? Math.round(k.path_length_px || 0) : '',
+        moca_free_recall_score: mocaState.completed ? mocaState.free_recall_score : '',
+        moca_cued_recog_score: mocaState.completed ? mocaState.cued_recog_score : '',
+        moca_recall_delay_sec: mocaState.completed ? mocaState.recall_delay_sec : '',
+        clinician_moca_type: c.moca_type || 'none',
+        clinician_moca_score: c.moca_score === '' ? '' : Number(c.moca_score),
+        clinician_ad8_score: c.ad8_score === '' ? '' : Number(c.ad8_score),
+        clinician_test_date: c.test_date || '',
+        clinician_notes: c.notes || ''
+      };
+    }
+
+    function updateLobbyMoCABadge() {
+      // Lobby MoCA card removed for clean player UI (retained as no-op for compatibility)
+    }
+
+    // --- Clock Drawing Canvas Engine with Stroke Kinematics ---
+    let clockGuideOn = false;
+    let clockDrawing = false;
+    let activeClockStroke = null;
+
+    function redrawClockCanvas() {
+      const canvas = document.getElementById('mocaClockCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fffdf7';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (clockGuideOn) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([10, 10]);
+        ctx.beginPath();
+        ctx.arc(320, 320, 240, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.beginPath();
+        ctx.arc(320, 320, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (const stroke of mocaState.clock_strokes) {
+        if (!stroke.points || !stroke.points.length) continue;
+        ctx.beginPath();
+        ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+        for (let i = 1; i < stroke.points.length; i++) {
+          ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
+        }
+        ctx.stroke();
+      }
+      computeClockKinematics();
+    }
+
+    function computeClockKinematics() {
+      const strokes = mocaState.clock_strokes || [];
+      if (!strokes.length) {
+        mocaState.clock_kinematics = { stroke_count: 0, total_time_ms: 0, on_surface_ms: 0, in_air_ms: 0, in_air_ratio: 0, path_length_px: 0 };
+      } else {
+        let onSurface = 0, inAir = 0, pathLen = 0;
+        for (let i = 0; i < strokes.length; i++) {
+          const st = strokes[i];
+          onSurface += Math.max(0, (st.endT || st.startT) - st.startT);
+          if (i > 0) {
+            inAir += Math.max(0, st.startT - (strokes[i - 1].endT || strokes[i - 1].startT));
+          }
+          for (let j = 1; j < st.points.length; j++) {
+            const dx = st.points[j].x - st.points[j - 1].x;
+            const dy = st.points[j].y - st.points[j - 1].y;
+            pathLen += Math.hypot(dx, dy);
+          }
+        }
+        const total = Math.max(onSurface + inAir, (strokes[strokes.length - 1].endT || strokes[0].startT) - strokes[0].startT);
+        mocaState.clock_kinematics = {
+          stroke_count: strokes.length,
+          total_time_ms: Math.round(total),
+          on_surface_ms: Math.round(onSurface),
+          in_air_ms: Math.round(inAir),
+          in_air_ratio: total > 0 ? +(inAir / total).toFixed(3) : 0,
+          path_length_px: Math.round(pathLen)
+        };
+      }
+      const live = document.getElementById('clockKinematicsLive');
+      if (live) {
+        const k = mocaState.clock_kinematics;
+        live.textContent = `筆劃：${k.stroke_count} 筆 · 下筆 ${k.on_surface_ms} ms · 思考懸停 ${k.in_air_ms} ms（${(k.in_air_ratio * 100).toFixed(0)}%）`;
+      }
+    }
+
+    function initClockCanvasEvents() {
+      const canvas = document.getElementById('mocaClockCanvas');
+      if (!canvas || canvas.dataset.bound) return;
+      canvas.dataset.bound = '1';
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+          y: ((e.clientY - rect.top) / rect.height) * canvas.height
+        };
+      };
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        canvas.setPointerCapture?.(e.pointerId);
+        clockDrawing = true;
+        const pos = getPos(e);
+        const now = performance.now();
+        activeClockStroke = { startT: now, endT: now, points: [{ x: pos.x, y: pos.y, t: now }] };
+        mocaState.clock_strokes.push(activeClockStroke);
+        redrawClockCanvas();
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!clockDrawing || !activeClockStroke) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        const now = performance.now();
+        activeClockStroke.points.push({ x: pos.x, y: pos.y, t: now });
+        activeClockStroke.endT = now;
+        redrawClockCanvas();
+      });
+      const finishStroke = () => {
+        if (!clockDrawing) return;
+        clockDrawing = false;
+        if (activeClockStroke) activeClockStroke.endT = performance.now();
+        activeClockStroke = null;
+        computeClockKinematics();
+      };
+      canvas.addEventListener('pointerup', finishStroke);
+      canvas.addEventListener('pointercancel', finishStroke);
+    }
+
+    // --- MoCA Wizard Rendering & Step Navigation ---
+    function setMoCAStep(stepNum) {
+      mocaCurrentStep = stepNum;
+      for (let i = 1; i <= 5; i++) {
+        const pane = document.getElementById('mocaStep' + i);
+        if (pane) {
+          pane.classList.toggle('hidden', i !== stepNum);
+          pane.classList.toggle('flex', i === stepNum);
+        }
+        const dot = document.querySelector(`#mocaStepper [data-mstep="${i}"]`);
+        if (dot) {
+          dot.classList.toggle('active', i === stepNum);
+          dot.classList.toggle('done', i < stepNum);
+        }
+      }
+      if (stepNum === 4) {
+        initClockCanvasEvents();
+        redrawClockCanvas();
+      }
+      if (stepNum === 5) {
+        const sec = mocaState.reg_started_at ? Math.max(1, Math.round((Date.now() - mocaState.reg_started_at) / 1000)) : 0;
+        const badge = document.getElementById('mocaDelayTimerBadge');
+        if (badge) badge.textContent = `距第 1 步已過：${sec} 秒`;
+        const eduEl = document.getElementById('mocaEduYearsStep5');
+        if (eduEl && mocaState.education_years !== '') eduEl.value = mocaState.education_years;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMoCAStep1Words() {
+      const form = mocaState.form;
+      const badge = document.getElementById('mocaSetBadge');
+      if (badge) badge.textContent = `隨機題組 ${form.id}`;
+      const wrap = document.getElementById('mocaWordCards');
+      if (!wrap) return;
+      wrap.replaceChildren();
+      form.targets.forEach((word, idx) => {
+        const catLabel = MOCA_WORD_POOL[idx] ? MOCA_WORD_POOL[idx].category : `詞語 ${idx + 1}`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'moca-word-card' + (mocaState.reg_confirmed[idx] ? ' confirmed' : '');
+        btn.innerHTML = `<small>${catLabel}</small><span>${word}</span><small>${mocaState.reg_confirmed[idx] ? '✓ 已記住' : '輕點確認'}</small>`;
+        btn.addEventListener('click', () => {
+          mocaState.reg_confirmed[idx] = !mocaState.reg_confirmed[idx];
+          playTone(mocaState.reg_confirmed[idx] ? 660 : 440, 80);
+          renderMoCAStep1Words();
+        });
+        wrap.appendChild(btn);
+      });
+      const cnt = mocaState.reg_confirmed.filter(Boolean).length;
+      const prog = document.getElementById('mocaRegProgress');
+      if (prog) prog.textContent = `已點選確認：${cnt} / 5 個詞語`;
+    }
+
+    function renderMoCAOrientationOptions() {
+      const now = new Date();
+      const curY = now.getFullYear();
+      const yearWrap = document.getElementById('mocaOriYear');
+      if (yearWrap) {
+        yearWrap.replaceChildren();
+        [curY - 1, curY, curY + 1, curY + 2].forEach(y => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'moca-choice-btn' + (mocaState.ori.year === y ? ' active' : '');
+          btn.textContent = `${y} 年`;
+          btn.addEventListener('click', () => {
+            mocaState.ori.year = y;
+            yearWrap.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+          yearWrap.appendChild(btn);
+        });
+      }
+      const monthWrap = document.getElementById('mocaOriMonth');
+      if (monthWrap) {
+        monthWrap.replaceChildren();
+        for (let m = 1; m <= 12; m++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.style.flex = '1 1 68px';
+          btn.className = 'moca-choice-btn' + (mocaState.ori.month === m ? ' active' : '');
+          btn.textContent = `${m} 月`;
+          btn.addEventListener('click', () => {
+            mocaState.ori.month = m;
+            monthWrap.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+          monthWrap.appendChild(btn);
+        }
+      }
+    }
+
+    function renderMoCAStep3And5Dynamic() {
+      const form = mocaState.form;
+      const opSign = form.serialOp === '+' ? '＋' : '−';
+      const opWord = form.serialOp === '+' ? '加' : '減';
+      const sPrompt = document.getElementById('mocaSerialPrompt');
+      const sSub = document.getElementById('mocaSerialSub');
+      if (sPrompt) sPrompt.textContent = `A. 連續${opWord} ${form.serialStep}（由 ${form.serialStart} 開始，每次${opWord} ${form.serialStep}，共填 5 個數）`;
+      if (sSub) sSub.textContent = `請先算 ${form.serialStart} ${opSign} ${form.serialStep} 填第一格，再將上一個答案繼續${opWord} ${form.serialStep}，如此類推：`;
+      const l1 = document.getElementById('mocaS7Lbl1');
+      if (l1) l1.textContent = `${form.serialStart} ${opSign} ${form.serialStep} =`;
+      for (let k = 2; k <= 5; k++) {
+        const lk = document.getElementById('mocaS7Lbl' + k);
+        if (lk) lk.textContent = `再${opWord} ${form.serialStep} =`;
+      }
+      const vPrompt = document.getElementById('mocaVigilancePrompt');
+      if (vPrompt) {
+        vPrompt.textContent = `C. 茶樓專注辨識（1 分）：請問下面點心清單中，一共有幾多個「${form.vigilanceTarget}」？`;
+      }
+      // Step 3c vigilance icons
+      const strip = document.getElementById('mocaVigilanceStrip');
+      if (strip) {
+        strip.replaceChildren();
+        form.vigilance.forEach(item => {
+          const span = document.createElement('span');
+          span.className = 'vigilance-chip';
+          span.textContent = item;
+          strip.appendChild(span);
+        });
+      }
+      // Step 5 oral checkboxes for researcher
+      const oralWrap = document.getElementById('mocaOralRecallChecks');
+      if (oralWrap) {
+        oralWrap.replaceChildren();
+        form.targets.forEach((word, idx) => {
+          const lbl = document.createElement('label');
+          lbl.className = 'moca-rubric-label';
+          lbl.style.flex = '1 1 110px';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = !!mocaState.oral_checks[idx];
+          cb.addEventListener('change', () => { mocaState.oral_checks[idx] = cb.checked; });
+          const sp = document.createElement('span');
+          sp.textContent = word;
+          lbl.append(cb, sp);
+          oralWrap.appendChild(lbl);
+        });
+      }
+      // Step 5B recognition 10-word randomized grid
+      const recogWrap = document.getElementById('mocaRecogGrid');
+      if (recogWrap) {
+        recogWrap.replaceChildren();
+        const combined = form.recogOrder || [...form.targets, ...form.distractors];
+        combined.forEach(word => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'moca-choice-btn' + (mocaState.recog_selected.includes(word) ? ' active' : '');
+          btn.textContent = word;
+          btn.addEventListener('click', () => {
+            const idx = mocaState.recog_selected.indexOf(word);
+            if (idx >= 0) mocaState.recog_selected.splice(idx, 1);
+            else if (mocaState.recog_selected.length < 5) mocaState.recog_selected.push(word);
+            else { showToast('最多選擇 5 個詞語（可先點已選詞語取消）'); return; }
+            btn.classList.toggle('active', mocaState.recog_selected.includes(word));
+            const cnt = document.getElementById('mocaRecogCount');
+            if (cnt) cnt.textContent = `已選：${mocaState.recog_selected.length} / 5 個`;
+          });
+          recogWrap.appendChild(btn);
+        });
+      }
+    }
+
+    function openMoCAWizard(followingRT = false) {
+      const ageEl = document.getElementById('inputAge');
+      const genderEl = document.getElementById('selectGender');
+      const ageNum = Number(ageEl.value);
+      if (ageEl.value.trim() === '' || !Number.isFinite(ageNum) || ageNum < 1 || ageNum > 120 || !genderEl.value) {
+        showView('viewHome');
+        showToast('⚠️ 請先在首頁填寫年齡與性別，再開始認知小測！');
+        ageEl.focus();
+        return;
+      }
+      mocaFollowingRT = !!followingRT;
+      const keepClinician = { ...mocaState.clinician };
+      const keepEdu = mocaState.education_years;
+      mocaState = createFreshMoCAState();
+      mocaState.clinician = keepClinician;
+      mocaState.education_years = keepEdu;
+      mocaState.reg_started_at = Date.now();
+
+      // Show RT completion banner & skip-to-report button if seamlessly following RT test
+      document.getElementById('mocaFollowRTBanner')?.classList.toggle('hidden', !mocaFollowingRT);
+      document.getElementById('btnMoCASkipToReport')?.classList.toggle('hidden', !mocaFollowingRT);
+      const finishAndPlayBtn = document.getElementById('btnMoCAFinishAndPlay');
+      if (finishAndPlayBtn) {
+        finishAndPlayBtn.classList.toggle('hidden', mocaFollowingRT);
+      }
+
+      // Reset form inputs
+      ['mocaOriDate','mocaS7_1','mocaS7_2','mocaS7_3','mocaS7_4','mocaS7_5','mocaDigitFwdInput','mocaDigitBwdInput','mocaRecall1','mocaRecall2','mocaRecall3','mocaRecall4','mocaRecall5']
+        .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      ['chkClockContour','chkClockNumbers','chkClockHands'].forEach(id => { const el = document.getElementById(id); if (el) el.checked = false; });
+      document.querySelectorAll('#mocaOriPeriod button, #mocaOriWeekday button, #mocaOriCity button, #mocaVigilanceChoices button').forEach(b => b.classList.remove('active'));
+      const dFwd = document.getElementById('mocaDigitFwdBox'); if (dFwd) dFwd.textContent = '• • • • •';
+      const dBwd = document.getElementById('mocaDigitBwdBox'); if (dBwd) dBwd.textContent = '• • •';
+      const rCnt = document.getElementById('mocaRecogCount'); if (rCnt) rCnt.textContent = '已選：0 / 5 個';
+
+      renderMoCAStep1Words();
+      renderMoCAOrientationOptions();
+      renderMoCAStep3And5Dynamic();
+      setMoCAStep(1);
+      showView('viewMoCA');
+    }
+
+    function speakMoCAWords() {
+      const form = mocaState.form;
+      if (!('speechSynthesis' in window)) {
+        showToast('此瀏覽器不支援語音朗讀，請直接閱讀卡片上的 5 個詞語。');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance('請記住以下五個詞語：' + form.targets.join('，'));
+        const voices = window.speechSynthesis.getVoices();
+        const hkVoice = voices.find(v => /zh[-_]HK/i.test(v.lang)) || voices.find(v => /zh/i.test(v.lang));
+        if (hkVoice) utt.voice = hkVoice;
+        utt.lang = hkVoice ? hkVoice.lang : 'zh-HK';
+        utt.rate = 0.82;
+        window.speechSynthesis.speak(utt);
+      } catch {
+        showToast('語音朗讀未能啟動，請直接閱讀五個詞語。');
+      }
+    }
+
+    function scoreAndFinalizeMoCA(skipClockFlag = null) {
+      const form = mocaState.form;
+      const now = new Date();
+      if (skipClockFlag !== null) mocaState.clock_skipped = !!skipClockFlag;
+
+      // 1. Orientation (6 pts)
+      let oriScore = 0;
+      const dVal = Number(document.getElementById('mocaOriDate')?.value);
+      mocaState.ori.date = Number.isFinite(dVal) && dVal > 0 ? dVal : '';
+      if (mocaState.ori.year === now.getFullYear()) oriScore++;
+      if (mocaState.ori.month === (now.getMonth() + 1)) oriScore++;
+      if (dVal === now.getDate()) oriScore++;
+      if (mocaState.ori.weekday === now.getDay()) oriScore++;
+      const h = now.getHours();
+      const expectedPeriod = h >= 5 && h < 12 ? 'morning' : (h >= 12 && h < 18 ? 'afternoon' : 'evening');
+      if (mocaState.ori.period === expectedPeriod) oriScore++;
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (mocaState.ori.city) {
+        if (/Hong_Kong/i.test(tz)) { if (mocaState.ori.city === 'HK') oriScore++; }
+        else { oriScore++; }
+      }
+      mocaState.ori_score = oriScore;
+
+      // 2. Attention & Serial 7s (6 pts)
+      const s7Vals = [1,2,3,4,5].map(i => {
+        const raw = document.getElementById('mocaS7_' + i)?.value.trim();
+        return raw === '' ? null : Number(raw);
+      });
+      mocaState.serial7 = s7Vals;
+      const delta = form.serialOp === '+' ? form.serialStep : -form.serialStep;
+      let s7Correct = 0;
+      for (let i = 0; i < 5; i++) {
+        if (!Number.isFinite(s7Vals[i])) continue;
+        const prev = i === 0
+          ? form.serialStart
+          : (Number.isFinite(s7Vals[i - 1]) ? s7Vals[i - 1] : (form.serialStart + delta * i));
+        if (s7Vals[i] === prev + delta) s7Correct++;
+      }
+      const s7Score = s7Correct >= 4 ? 3 : s7Correct >= 2 ? 2 : s7Correct === 1 ? 1 : 0;
+      mocaState.serial7_score = s7Score;
+
+      const fwdClean = (document.getElementById('mocaDigitFwdInput')?.value || '').replace(/\D+/g, '');
+      const bwdClean = (document.getElementById('mocaDigitBwdInput')?.value || '').replace(/\D+/g, '');
+      mocaState.digit_fwd_input = fwdClean;
+      mocaState.digit_bwd_input = bwdClean;
+      mocaState.digit_fwd_ok = (fwdClean === form.fwdDigits);
+      mocaState.digit_bwd_ok = (bwdClean === form.bwdDigits.split('').reverse().join(''));
+      mocaState.vigilance_ok = (Number(mocaState.vigilance_choice) === form.vigilanceAns);
+      mocaState.attention_score = s7Score + (mocaState.digit_fwd_ok ? 1 : 0) + (mocaState.digit_bwd_ok ? 1 : 0) + (mocaState.vigilance_ok ? 1 : 0);
+
+      // 3. Clock Drawing (3 pts if not skipped)
+      if (!mocaState.clock_skipped) {
+        mocaState.clock_rubric = {
+          contour: !!document.getElementById('chkClockContour')?.checked,
+          numbers: !!document.getElementById('chkClockNumbers')?.checked,
+          hands: !!document.getElementById('chkClockHands')?.checked
+        };
+        mocaState.clock_scorer = document.getElementById('selectClockScorer')?.value || 'self';
+        mocaState.clock_score = (mocaState.clock_rubric.contour ? 1 : 0) + (mocaState.clock_rubric.numbers ? 1 : 0) + (mocaState.clock_rubric.hands ? 1 : 0);
+        computeClockKinematics();
+        const canvas = document.getElementById('mocaClockCanvas');
+        if (canvas && mocaState.clock_strokes.length > 0) {
+          try {
+            mocaState.clock_png = canvas.toDataURL('image/png');
+            // Also generate a lightweight 240x240 PNG for direct embedded CellImage in Google Sheets (no DriveApp needed)
+            const mini = document.createElement('canvas');
+            mini.width = 240; mini.height = 240;
+            const mctx = mini.getContext('2d');
+            mctx.fillStyle = '#fffdf7';
+            mctx.fillRect(0, 0, 240, 240);
+            mctx.drawImage(canvas, 0, 0, 240, 240);
+            mocaState.clock_png_small_b64 = mini.toDataURL('image/png').replace(/^data:image\/png;base64,/, '');
+          } catch {}
+        }
+      } else {
+        mocaState.clock_score = null;
+      }
+
+      // 4. Delayed Recall (5 pts) + Recognition (5 pts)
+      const typed = [1,2,3,4,5].map(i => (document.getElementById('mocaRecall' + i)?.value || '').trim());
+      mocaState.recall_inputs = typed;
+      let freeRecall = 0;
+      form.targets.forEach((target, idx) => {
+        const aliases = (form.aliases && form.aliases[target]) || [target];
+        const matchedTyped = typed.some(inp => inp && aliases.some(a => inp.includes(a) || a.includes(inp)));
+        if (matchedTyped || mocaState.oral_checks[idx]) freeRecall++;
+      });
+      mocaState.free_recall_score = freeRecall;
+      mocaState.cued_recog_score = mocaState.recog_selected.filter(w => form.targets.includes(w)).length;
+      mocaState.recall_delay_sec = mocaState.reg_started_at ? Math.max(1, Math.round((Date.now() - mocaState.reg_started_at) / 1000)) : 0;
+
+      // 5. Education Years & Totals
+      const eduRaw = document.getElementById('mocaEduYearsStep5')?.value.trim();
+      if (eduRaw !== undefined && eduRaw !== '') mocaState.education_years = eduRaw;
+      syncClinicianInputsFromState();
+
+      const maxScore = mocaState.clock_skipped ? 17 : 20;
+      const total = oriScore + mocaState.attention_score + (mocaState.clock_skipped ? 0 : mocaState.clock_score) + freeRecall;
+      const eduNum = mocaState.education_years === '' ? null : Number(mocaState.education_years);
+      const eduAdj = (eduNum !== null && Number.isFinite(eduNum) && eduNum <= 6) ? Math.min(maxScore, total + 1) : total;
+
+      mocaState.word_set = form.targets.join('·');
+      mocaState.max_score = maxScore;
+      mocaState.total_score = total;
+      mocaState.edu_adjusted_score = eduAdj;
+      mocaState.completed = true;
+      mocaState.completed_at = formatHKTime(now);
+
+      // Update active history entry if present
+      if (sessionMeta && sessionMeta.id) {
+        const idx = historyEntries.findIndex(e => e && e.meta && e.meta.id === sessionMeta.id);
+        if (idx >= 0) {
+          historyEntries[idx].moca = cloneMoCAState();
+          writeHistory();
+        }
+      }
+
+      updateLobbyMoCABadge();
+      uploadMoCAToGoogleSheet();
+      renderMoCAReportCard();
+    }
+
+    function readClinicianInputs(prefix) {
+      const ids = prefix === 'lobby'
+        ? { edu:'inputEduYears', type:'selectClinicianMoCAType', moca:'inputClinicianMoCAScore', ad8:'inputClinicianAD8Score', date:'inputClinicianTestDate', notes:'inputClinicianNotes' }
+        : { edu:'rptEduYears', type:'rptClinicianType', moca:'rptClinicianMoCA', ad8:'rptClinicianAD8', date:'rptClinicianDate', notes:'rptClinicianNotes' };
+      mocaState.education_years = (document.getElementById(ids.edu)?.value || '').trim();
+      mocaState.clinician = {
+        moca_type: document.getElementById(ids.type)?.value || 'none',
+        moca_score: (document.getElementById(ids.moca)?.value || '').trim(),
+        ad8_score: (document.getElementById(ids.ad8)?.value || '').trim(),
+        test_date: document.getElementById(ids.date)?.value || '',
+        notes: (document.getElementById(ids.notes)?.value || '').trim()
+      };
+      if (mocaState.completed) {
+        const eduNum = mocaState.education_years === '' ? null : Number(mocaState.education_years);
+        mocaState.edu_adjusted_score = (eduNum !== null && Number.isFinite(eduNum) && eduNum <= 6)
+          ? Math.min(mocaState.max_score, mocaState.total_score + 1)
+          : mocaState.total_score;
+      }
+      syncClinicianInputsFromState();
+      updateLobbyMoCABadge();
+      renderMoCAReportCard();
+    }
+
+    function syncClinicianInputsFromState() {
+      const c = mocaState.clinician || {};
+      const pairs = [
+        ['inputEduYears', mocaState.education_years], ['rptEduYears', mocaState.education_years], ['mocaEduYearsStep5', mocaState.education_years],
+        ['selectClinicianMoCAType', c.moca_type || 'none'], ['rptClinicianType', c.moca_type || 'none'],
+        ['inputClinicianMoCAScore', c.moca_score ?? ''], ['rptClinicianMoCA', c.moca_score ?? ''],
+        ['inputClinicianAD8Score', c.ad8_score ?? ''], ['rptClinicianAD8', c.ad8_score ?? ''],
+        ['inputClinicianTestDate', c.test_date || ''], ['rptClinicianDate', c.test_date || ''],
+        ['inputClinicianNotes', c.notes || ''], ['rptClinicianNotes', c.notes || '']
+      ];
+      pairs.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el && el.value !== String(val ?? '')) el.value = String(val ?? '');
+      });
+    }
+
+    function renderMoCAReportCard() {
+      const emptyEl = document.getElementById('reportMoCAEmpty');
+      const contentEl = document.getElementById('reportMoCAContent');
+      const hasClin = !!(mocaState.clinician && (mocaState.clinician.moca_score !== '' || mocaState.clinician.ad8_score !== ''));
+      const showAny = mocaState.completed || hasClin;
+      if (emptyEl) emptyEl.classList.toggle('hidden', showAny);
+      if (contentEl) {
+        contentEl.classList.toggle('hidden', !showAny);
+        contentEl.classList.toggle('flex', showAny);
+      }
+      const dlBtn = document.getElementById('btnDownloadClockPNG');
+      if (dlBtn) dlBtn.classList.toggle('hidden', !(mocaState.completed && !mocaState.clock_skipped && mocaState.clock_png));
+      if (!showAny) return;
+
+      const setT = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+      if (mocaState.completed) {
+        const eduNote = mocaState.education_years !== '' ? `教育 ${mocaState.education_years} 年 · 校正分 ${mocaState.edu_adjusted_score}/${mocaState.max_score}` : '未填教育年數（原分）';
+        setT('rptMoCATotal', `${mocaState.total_score} / ${mocaState.max_score}`);
+        setT('rptMoCATotalSub', eduNote);
+        setT('rptMoCAOri', `${mocaState.ori_score} / 6`);
+        setT('rptMoCAAtt', `${mocaState.attention_score} / 6`);
+        setT('rptMoCAAttSub', `心算(${mocaState.form?.serialRule||'±'}):${mocaState.serial7_score}/3 · 順:${mocaState.digit_fwd_ok?1:0} · 倒:${mocaState.digit_bwd_ok?1:0} · 辨:${mocaState.vigilance_ok?1:0}`);
+        setT('rptMoCARecall', `${mocaState.free_recall_score} / 5`);
+        setT('rptMoCARecallSub', `辨認 ${mocaState.cued_recog_score}/5 · 延遲 ${mocaState.recall_delay_sec}s（${mocaState.word_set}）`);
+        if (mocaState.clock_skipped) {
+          setT('rptMoCAClock', '已略過');
+          setT('rptMoCAClockSub', '總分以 17 分計');
+        } else {
+          const k = mocaState.clock_kinematics || {};
+          setT('rptMoCAClock', `${mocaState.clock_score} / 3`);
+          setT('rptMoCAClockSub', `${k.stroke_count||0}筆 · 懸停 ${(k.in_air_ms||0)}ms`);
+        }
+      } else {
+        setT('rptMoCATotal', '未施測'); setT('rptMoCATotalSub', '僅登記紙本對照量表');
+        setT('rptMoCAOri', '—'); setT('rptMoCAAtt', '—'); setT('rptMoCARecall', '—'); setT('rptMoCAClock', '—');
+      }
+
+      const c = mocaState.clinician || {};
+      if (c.moca_score !== '' || c.ad8_score !== '') {
+        const mainStr = c.moca_score !== '' ? `${c.moca_score} / 30` : `AD8: ${c.ad8_score}/8`;
+        const subParts = [];
+        if (c.moca_type && c.moca_type !== 'none') subParts.push(CLINICIAN_MOCA_LABELS[c.moca_type] || c.moca_type);
+        if (c.moca_score !== '' && c.ad8_score !== '') subParts.push(`AD8 ${c.ad8_score}/8`);
+        if (c.test_date) subParts.push(c.test_date);
+        setT('rptClinicianScore', mainStr);
+        setT('rptClinicianSub', subParts.join(' · ') || '已登記');
+      } else {
+        setT('rptClinicianScore', '—');
+        setT('rptClinicianSub', '尚未登記紙本對照量表');
+      }
+
+      const thumbRow = document.getElementById('rptClockPreviewRow');
+      const thumbImg = document.getElementById('rptClockThumb');
+      const thumbDetail = document.getElementById('rptClockKinematicsDetail');
+      if (thumbRow && thumbImg && thumbDetail) {
+        const hasClockImg = !!(mocaState.completed && !mocaState.clock_skipped && mocaState.clock_png);
+        thumbRow.classList.toggle('hidden', !hasClockImg);
+        if (hasClockImg) {
+          thumbImg.src = mocaState.clock_png;
+          const k = mocaState.clock_kinematics || {};
+          thumbDetail.innerHTML = `<strong>🕒 數位畫鐘動力學摘要（${mocaState.clock_scorer === 'researcher' ? '研究員核對' : '受試者自評'}）：</strong><br>
+            評分：<strong>${mocaState.clock_score} / 3</strong>（輪廓 ${mocaState.clock_rubric.contour?'✓':'✕'} · 數字 ${mocaState.clock_rubric.numbers?'✓':'✕'} · 11:10 指針 ${mocaState.clock_rubric.hands?'✓':'✕'}）<br>
+            總筆劃：<strong>${k.stroke_count}</strong> 筆 · 總耗時：<strong>${k.total_time_ms} ms</strong> · 下筆繪畫：<strong>${k.on_surface_ms} ms</strong> · 筆尖懸停思考 (In-Air)：<strong>${k.in_air_ms} ms (${(k.in_air_ratio*100).toFixed(1)}%)</strong> · 總路徑：<strong>${k.path_length_px} px</strong>`;
+        }
+      }
+      syncClinicianInputsFromState();
+    }
+
+    function buildMoCACloudPayload(includeImageBase64 = true, allowUpdate = false) {
+      const ageVal = sessionMeta.age ?? (document.getElementById('inputAge')?.value || '');
+      const genderVal = sessionMeta.gender || (document.getElementById('selectGender')?.value || '');
+      const base = {
+        target_sheet: 'MoCA',
+        record_type: 'moca_assessment',
+        allow_update: !!allowUpdate,
+        session_id: sessionMeta.id || mocaState.moca_session_id || (mocaState.moca_session_id = 'MOCA-' + Date.now().toString(36)),
+        subject_id: sessionMeta.subject_id || getOrCreateParticipantId(),
+        age: ageVal,
+        gender: genderVal,
+        device: currentDeviceMode,
+        version: VERSION,
+        submitted_at: formatHKTime(),
+        ...getMoCAFlatFields()
+      };
+      if (includeImageBase64 && mocaState.completed && !mocaState.clock_skipped && mocaState.clock_png_small_b64) {
+        base.clock_png_base64 = mocaState.clock_png_small_b64;
+      }
+      return base;
+    }
+
+    function hasMoCADataToUpload() {
+      return !!(mocaState.completed || (mocaState.clinician && (mocaState.clinician.moca_score !== '' || mocaState.clinician.ad8_score !== '')));
+    }
+
+    function uploadMoCAToGoogleSheet(allowUpdate = false, silent = false) {
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("貼上你的")) return;
+      if (!hasMoCADataToUpload()) return;
+      const payload = buildMoCACloudPayload(true, allowUpdate);
+      if (!silent) showToast('正在儲存認知小測結果...');
+      return fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+      .then(() => { if (!silent) showToast('✅ 認知小測結果已儲存！'); })
+      .catch(err => {
+        console.error('MoCA upload error:', err);
+        if (!silent) showToast('⚠️ MoCA 雲端傳送失敗，請改用「匯出 MoCA CSV」保存。');
+      });
+    }
+
+    function uploadAllResultsToGoogleSheet() {
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("貼上你的")) return;
+      const canSendRT = !(dataSource === 'empty' || practiceMode || dataSource === 'demo');
+      const canSendMoCA = hasMoCADataToUpload();
+      if (!canSendRT && !canSendMoCA) {
+        showToast('目前沒有可傳送的正式紀錄。');
+        return;
+      }
+      showToast('正在一併傳送反應挑戰與認知小測結果（重複紀錄將自動略過）...');
+      const tasks = [];
+      if (canSendRT) {
+        const rtPayload = buildCloudSessionPayload();
+        sessionCloudUploaded = true;
+        tasks.push(fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(rtPayload)
+        }));
+      }
+      if (canSendMoCA) {
+        tasks.push(uploadMoCAToGoogleSheet(false, true));
+      }
+      Promise.all(tasks)
+        .then(() => showToast('✅ 已送出反應挑戰與認知小測（已上傳的紀錄會自動去重）！'))
+        .catch(() => showToast('⚠️ 傳送失敗，請使用匯出 CSV 手動備份。'));
+    }
+
+    function exportMoCACSV() {
+      const payload = buildMoCACloudPayload(false);
+      const keys = Object.keys(payload);
+      const lines = [keys.map(k => csvHeaderCell(k, FEATURE_FIELD_LABELS)).join(','), keys.map(k => csvValueCell(payload[k])).join(',')];
+      const fn = `${getSafeSubjectSlug()}_${formatSessionTimestamp()}_MoCA_assessment.csv`;
+      downloadCSV(fn, lines.join('\n'));
+      showToast(`📥 已匯出 MoCA 與畫鐘數據 CSV：${fn}`);
+    }
+
+    // Bind all v5.0 MoCA, Clock, Clinician & WebView listeners
+    window.addEventListener('DOMContentLoaded', () => {
+      // Detect in-app social WebViews (WeChat / Instagram / Facebook / Line)
+      if (/MicroMessenger|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || '')) {
+        document.getElementById('webviewWarnBanner')?.classList.remove('hidden');
+      }
+      document.getElementById('btnDismissWebviewWarn')?.addEventListener('click', () => {
+        document.getElementById('webviewWarnBanner')?.classList.add('hidden');
+      });
+
+      document.getElementById('btnStartMoCAOnly')?.addEventListener('click', () => {
+        document.getElementById('internalTestModal')?.classList.add('hidden');
+        openMoCAWizard(false);
+      });
+      document.getElementById('btnReportStartMoCA')?.addEventListener('click', () => openMoCAWizard(false));
+      document.getElementById('btnMoCAExit')?.addEventListener('click', () => { showView('viewHome'); });
+      document.getElementById('btnMoCASkipToReport')?.addEventListener('click', () => {
+        mocaFollowingRT = false;
+        renderReportMetrics();
+        showView('viewReport');
+        if (!practiceMode && dataSource === 'measured' && !sessionMeta.feedback_submitted) {
+          openPostGameFeedbackModal();
+        }
+      });
+      document.getElementById('btnMoCASpeakWords')?.addEventListener('click', speakMoCAWords);
+      document.getElementById('btnMoCASwapSet')?.addEventListener('click', () => {
+        const newForm = generateRandomMoCAForm();
+        mocaState.form = newForm;
+        mocaState.word_set = newForm.targets.join('·');
+        mocaState.reg_confirmed = [false, false, false, false, false];
+        mocaState.reg_started_at = Date.now();
+        mocaState.recog_selected = [];
+        mocaState.oral_checks = [false, false, false, false, false];
+        const rCnt = document.getElementById('mocaRecogCount'); if (rCnt) rCnt.textContent = '已選：0 / 5 個';
+        const dFwd = document.getElementById('mocaDigitFwdBox'); if (dFwd) dFwd.textContent = '• • • • •';
+        const dBwd = document.getElementById('mocaDigitBwdBox'); if (dBwd) dBwd.textContent = '• • •';
+        renderMoCAStep1Words();
+        renderMoCAStep3And5Dynamic();
+        showToast(`🔄 已隨機更換全新詞語與專注題組（${newForm.id}）`);
+      });
+
+      // Step navigation
+      document.getElementById('btnMoCAStep1Next')?.addEventListener('click', () => setMoCAStep(2));
+      document.getElementById('btnMoCAStep2Back')?.addEventListener('click', () => setMoCAStep(1));
+      document.getElementById('btnMoCAStep2Next')?.addEventListener('click', () => setMoCAStep(3));
+      document.getElementById('btnMoCAStep3Back')?.addEventListener('click', () => setMoCAStep(2));
+      document.getElementById('btnMoCAStep3Next')?.addEventListener('click', () => setMoCAStep(4));
+      document.getElementById('btnMoCAStep4Back')?.addEventListener('click', () => setMoCAStep(3));
+      document.getElementById('btnMoCAStep4Next')?.addEventListener('click', () => { mocaState.clock_skipped = false; setMoCAStep(5); });
+      document.getElementById('btnMoCASkipClock')?.addEventListener('click', () => { mocaState.clock_skipped = true; setMoCAStep(5); showToast('已略過畫鐘測驗，總分將以 17 分制計算。'); });
+      document.getElementById('btnMoCAStep5Back')?.addEventListener('click', () => setMoCAStep(4));
+
+      // Orientation & Vigilance choice groups
+      const bindSingleChoice = (containerId, setter) => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.querySelectorAll('button[data-val]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            el.querySelectorAll('button[data-val]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            setter(btn.dataset.val);
+          });
+        });
+      };
+      bindSingleChoice('mocaOriPeriod', v => { mocaState.ori.period = v; });
+      bindSingleChoice('mocaOriWeekday', v => { mocaState.ori.weekday = Number(v); });
+      bindSingleChoice('mocaOriCity', v => { mocaState.ori.city = v; });
+      bindSingleChoice('mocaVigilanceChoices', v => { mocaState.vigilance_choice = Number(v); });
+
+      // Digit span flash timers
+      let fwdTimer = null, bwdTimer = null;
+      document.getElementById('btnShowDigitFwd')?.addEventListener('click', () => {
+        clearTimeout(fwdTimer);
+        const box = document.getElementById('mocaDigitFwdBox');
+        const digits = mocaState.form.fwdDigits;
+        if (box) box.textContent = digits.split('').join(' - ');
+        fwdTimer = setTimeout(() => { if (box) box.textContent = '已隱藏，請按原順序輸入'; }, 4000);
+      });
+      document.getElementById('btnShowDigitBwd')?.addEventListener('click', () => {
+        clearTimeout(bwdTimer);
+        const box = document.getElementById('mocaDigitBwdBox');
+        const digits = mocaState.form.bwdDigits;
+        if (box) box.textContent = digits.split('').join(' - ');
+        bwdTimer = setTimeout(() => { if (box) box.textContent = '已隱藏，請倒轉順序輸入'; }, 4000);
+      });
+
+      // Clock controls
+      document.getElementById('btnClockUndo')?.addEventListener('click', () => {
+        mocaState.clock_strokes.pop();
+        redrawClockCanvas();
+      });
+      document.getElementById('btnClockClear')?.addEventListener('click', () => {
+        mocaState.clock_strokes = [];
+        redrawClockCanvas();
+      });
+      document.getElementById('btnClockGuideToggle')?.addEventListener('click', (e) => {
+        clockGuideOn = !clockGuideOn;
+        e.currentTarget.textContent = clockGuideOn ? '⭕ 輔助虛線：開' : '⭕ 輔助虛線：關';
+        redrawClockCanvas();
+      });
+
+      // Finish MoCA buttons
+      document.getElementById('btnMoCAFinishOnly')?.addEventListener('click', () => {
+        const wasFollowingRT = mocaFollowingRT;
+        mocaFollowingRT = false;
+        scoreAndFinalizeMoCA();
+        renderReportMetrics();
+        showView('viewReport');
+        if (wasFollowingRT && !practiceMode && dataSource === 'measured' && !sessionMeta.feedback_submitted) {
+          openPostGameFeedbackModal();
+        }
+      });
+      document.getElementById('btnMoCAFinishAndPlay')?.addEventListener('click', () => {
+        mocaFollowingRT = false;
+        scoreAndFinalizeMoCA();
+        const modeSel = document.getElementById('selectMode');
+        const roundSel = document.getElementById('selectStageRounds');
+        if (modeSel) modeSel.value = 'research';
+        if (roundSel) roundSel.value = 'research';
+        refreshSetup();
+        startSession(false, null, 'research');
+      });
+
+      // Clinician panel save buttons
+      document.getElementById('btnSaveClinicianMeta')?.addEventListener('click', () => {
+        readClinicianInputs('lobby');
+        const hint = document.getElementById('clinicianSaveHint');
+        if (hint) hint.textContent = '✅ 已暫存，將於挑戰完成或手動同步時一併寫入！';
+        showToast('✅ 已儲存紙本 HK-MoCA / AD8 對照資料。');
+      });
+      document.getElementById('btnReportSaveClinician')?.addEventListener('click', () => {
+        readClinicianInputs('report');
+        uploadMoCAToGoogleSheet(true, false);
+      });
+
+      // Report MoCA action buttons (also triggers combined upload!)
+      document.getElementById('btnUploadMoCACloud')?.addEventListener('click', () => {
+        uploadAllResultsToGoogleSheet();
+      });
+      document.getElementById('btnExportMoCACSV')?.addEventListener('click', exportMoCACSV);
+      document.getElementById('btnDownloadClockPNG')?.addEventListener('click', () => {
+        if (!mocaState.clock_png) return;
+        const a = document.createElement('a');
+        a.href = mocaState.clock_png;
+        a.download = `${getSafeSubjectSlug()}_${formatSessionTimestamp()}_digital_clock.png`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast('🕒 已下載數位畫鐘圖片 PNG！');
+      });
+
+      updateLobbyMoCABadge();
+      renderMoCAReportCard();
+    });
   </script>
 
-  <!-- 點心茶樓 v4.1 · 逐題反應速度分佈、遊戲後回饋整合、第4關按鍵對調與第3關科學回神緩衝 -->
+  <!-- 點心茶樓 v5.0 · 151 次精簡研究版 ＋ MoCA 對應粵語認知小測 ＋ 數位畫鐘與臨床量表整合 -->
 </body>
 </html>
