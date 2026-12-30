@@ -1,30 +1,115 @@
-# 輕度認知障礙檢測遊戲 點心茶樓
-一、 遊戲開始前的基本設定
-在正式開始前，請先在首頁畫面上設定好以下資料：
- * 挑戰份量：請確認選擇「研究一席・251 次（含記憶暖身）」（大約需要 12–16 分鐘，不含說明與休息時間）。
- * 作答節奏：保持預設的「從容・預設」即可（研究版會自動採固定節奏）。
- * 玩家／受試者編號：請輸入我們分配給您的專屬編號（例如：S001）。
- * 年齡與性別：請填寫您的實際年齡，並在下拉選單選擇您的性別（只作人口學分組研究之用）。
- * 使用設備：確認已選好您目前使用的裝置（如「電話」或「平板」），開啟觸控模式後直接用手指點擊螢幕按鍵即可。
-(填妥後，點擊*「開始四關挑戰」*即可順序遊玩第 1 關至第 4 關！)
-二、 遊戲玩法講解（4 個茶樓關卡）
-請放輕鬆、照著直覺點擊螢幕按鍵即可：
- * 第 1 關：蒸籠出爐（運動基線 SRT）
-   * 怎麼玩：螢幕一出現白色的蒸籠，請立刻按一下單一按鍵。
- * 第 2 關：奉茶與蝦餃（選擇反應 CRT）
-   * 怎麼玩：看到藍色圓形茗茶請按左邊，看到橙色方形蝦餃請按右邊。
- * 第 3 關：揀選靚點心（衝動抑制 Go/No-Go）
-   * 怎麼玩：看到綠色點心請立刻按下去；看到紅色警告請忍住不要按。
- * 第 4 關：點心連連看（記憶 1-Back）
-   * 怎麼玩：記住上一籠點心，比對現在這籠和上一籠是不是一樣。不同請按左邊，相同請按右邊。
-三、 遊戲完成後：如何匯出並傳送資料給我們
-由於完成成績只儲存在您目前使用的手機／平板瀏覽器中（清除瀏覽資料可能會令紀錄消失），請務必依照以下步驟匯出檔案並發送給研究團隊：
- * 在成績結算頁直接匯出：
-   * 全部 4 關完成後，畫面會進入「反應與準確度」成績頁。
-   * 請直接點擊畫面上的綠色按鈕 「匯出特徵 CSV」，將數據檔案下載並儲存到手機或平板中。
- * 如果已經返回首頁（補匯出方法）：
-   * 滑動到首頁最下方的 「最近的挑戰」 區塊。
-   * 核對清單上顯示的玩家編號（如 S001）、日期時間及挑戰份量（請確認為「研究一席」而非「32次短版」）。
-   * 點擊該筆紀錄右側的 「查看」 按鈕，即可重新進入成績頁，再點擊 「匯出特徵 CSV」 下載檔案。
- * 發送檔案給研究團隊：
-   * 請將下載好的 .csv 檔案透過 WhatsApp 或 電郵 直接傳送給我們，即完成本次資料收集！
+# 點心茶樓 · Dimsum Teahouse v4.1
+
+A browser-based, elderly-friendly cognitive reaction-time (RT) assessment game designed for Mild Cognitive Impairment (MCI) research. Built with **zero build dependencies** (plain HTML, CSS, and modular JavaScript), it runs directly from a local file or any static host and supports **English (`EN`)**, **Hong Kong Cantonese (`粵語`)**, and **Traditional Chinese (`中文`)**.
+
+> **Disclaimer / 免責聲明:** This tool is strictly for cognitive rhythm and reaction-time research reference. It is **not** a clinical diagnostic device and does not diagnose MCI or dementia.
+
+---
+
+## Key Features
+
+- **4 Sequential Cognitive Stages** covering motor baseline, choice reaction, response inhibition, and working memory.
+- **Multi-Language UI (`EN` / `粵語` / `中文`)** — switch languages live in the top header bar; preference persists in `localStorage` (`dimsum_lang`).
+- **Trial-by-Trial Precision Timing** — logs every tap with `performance.now()`, `requestAnimationFrame` timestamps, device mode, and measured display refresh rate (FPS).
+- **Personalized Visual Analytics** — High-DPI HTML5 Canvas charts with interactive tooltips:
+  1. Trial-by-trial RT time-series trajectory + 7-trial rolling median
+  2. RT distribution histogram + Gaussian KDE density curve (`P50` / `P90` markers)
+  3. 4-stage horizontal box plots + jittered individual dots
+- **Data Export & Cloud Sync** — exports trial-by-trial CSV, summary/distribution feature CSV, downloadable PNG chart sheet, and automatic Google Apps Script upload.
+- **Touch & Keyboard Accessible** — auto-adapts to Phone, iPad/Tablet, and Desktop (`Space`, `F`/`←`, `J`/`→`, `Esc`).
+
+---
+
+## Quick Start
+
+### Option 1: Open Directly
+Double-click `index.html` in any modern browser (Chrome, Edge, Safari, Firefox). No build step or internet connection is required for gameplay or local charts.
+
+### Option 2: Run a Local Static Server
+```bash
+# Python 3
+python -m http.server 8000
+
+# or Node.js
+npx serve .
+```
+Then open `http://localhost:8000` in your browser.
+
+---
+
+## Project Architecture
+
+```text
+Dimsum/
+├── index.html              # Semantic HTML shell, language switcher & defer script tags
+├── README.md               # Project documentation
+├── css/
+│   ├── utilities.css       # Utility classes, device-mode layouts & stimulus resets
+│   └── theme.css           # "Teahouse After Dark" visual theme + .lang-switcher styles
+└── js/
+    ├── i18n/
+    │   ├── zh.js           # Traditional Chinese (中文) translation pack
+    │   ├── yue.js          # Hong Kong Cantonese (粵語) translation pack
+    │   └── en.js           # English (EN) translation pack
+    ├── i18n.js             # i18n engine: getLang, setLang, t(), applyI18nToDOM()
+    ├── config.js           # Constants, stage/mode configs, localized SVG artwork & shared state
+    ├── audio.js            # Web Audio synthesizer, toast banner & FPS calibration
+    ├── metrics.js          # RT cleaning, percentiles, histograms, analysis & demo generator
+    ├── charts.js           # Canvas charts (trajectory, histogram/KDE, box/jitter), PNG & tables
+    ├── export.js           # CSV builders/downloads & Google Sheet upload
+    ├── history.js          # localStorage history (up to 30 sessions) & overwrite modal logic
+    ├── engine.js           # Seeded RNG, trial generator, stage runner, input & pause/resume
+    └── app.js              # Device mode, setup sync, view routing, i18n refresh & event bindings
+```
+
+**Script load order matters** (all loaded with `defer` in `index.html`):
+`i18n/zh.js` → `i18n/yue.js` → `i18n/en.js` → `i18n.js` → `config.js` → `audio.js` → `metrics.js` → `charts.js` → `export.js` → `history.js` → `engine.js` → `app.js`.
+
+---
+
+## Multi-Language Support (`EN` / `粵語` / `中文`)
+
+Use the pill toggle in the top header (`EN` | `粵語` | `中文`) at any time — including on the initial check-in screen, during lobby selection, or on the results page.
+
+- **Static HTML text:** tagged with `data-i18n`, `data-i18n-html`, `data-i18n-placeholder`, or `data-i18n-aria`.
+- **Dynamic JS text & SVG labels:** retrieved via `t('key', { var })` from `js/i18n/*.js`, and stimulus SVGs automatically rebuild on language change.
+- **Data stability:** internal keys (`Stage0_SRT`–`Stage3_1Back`, stimulus IDs, metric keys, CSV column headers, `localStorage` keys) stay fixed regardless of UI language. The active language is recorded as `ui_language` in session metadata.
+
+### Updating or Adding a Language
+1. Edit the corresponding key in `js/i18n/zh.js`, `js/i18n/yue.js`, and `js/i18n/en.js`.
+2. To add a new language (e.g., `ja`), copy `js/i18n/en.js` to `js/i18n/ja.js`, register `window.I18N_PACKS.ja`, add `'ja'` to `I18N_SUPPORTED` / `I18N_HTML_LANG` / `I18N_DATE_LOCALE` in `js/i18n.js`, include the `<script defer src="js/i18n/ja.js">` tag in `index.html`, and add a `.lang-btn[data-lang="ja"]` button in `<header>`.
+
+---
+
+## The 4 Cognitive Stages & Game Modes
+
+| Stage | Name (EN / 中文) | Task | Controls (Touch / Keyboard) | Valid RT Window |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | Steamer Ready / 蒸籠出爐 | Simple Reaction Time (SRT) — tap when white steamer appears | Single green button / `Space` | 150–&lt;2000 ms |
+| **02** | Tea & Har Gow / 奉茶與蝦餃 | Choice Reaction Time (CRT) — blue teacup vs orange Har Gow | Left / Right (`F` / `J` or `←` / `→`) | 150–&lt;2000 ms |
+| **03** | Pick Good Dim Sum / 揀選靚點心 | Go / No-Go — tap green dim sum (70%), hold back on red warning (30%); scientific refocus buffer (0.85–1.25s base, +250ms post-NoGo, +500ms post-error) | Single green button / `Space` | 150–&lt;1500 ms |
+| **04** | Dim Sum Match / 點心連連看 | Visual 1-Back — compare current item to previous (1st item is warm-up) | Same: Green Left (`F`) / Different: Red Right (`J`) | 200–&lt;2000 ms |
+
+### Game Modes
+- **Formal Mode (Research · 251 trials):** Stage 1 (`10`) + Stage 2 (`60`) + Stage 3 (`100`) + Stage 4 (`81`, incl. 1 warm-up). Saved to local history and uploaded to the research sheet.
+- **Practice Mode (Trial · 32 trials):** Stage 1 (`4`) + Stage 2 (`10`) + Stage 3 (`10`) + Stage 4 (`8`). Not saved to formal history or uploaded.
+- **Internal Test Panel (Hidden):** Tap the invisible **top-right corner 5 times** quickly to open test settings (choose 32 / 64 / 96 / 128 / 192 / 251 trials or jump directly to any single stage).
+
+---
+
+## Data Export & Collection Guide (研究資料收集說明)
+
+1. **Before starting:** Enter age (`1–120`) and gender on the check-in screen. An anonymous participant ID (e.g., `P-...`) is auto-generated.
+2. **During gameplay:** Play all 4 stages in order (about 12–16 minutes for the 251-trial formal run). Avoid switching tabs or apps; interruptions are logged and pausing during Stage 4 restarts the memory block.
+3. **After finishing:**
+   - **Automatic upload:** Formal full-sequence runs automatically POST a summary + full JSON trial series to the configured Google Apps Script endpoint (`GOOGLE_SCRIPT_URL` in `js/config.js`).
+   - **Manual CSV backup:** Click **Export Trial CSV (`匯出逐題反應 CSV`)** for raw trial rows, or **Export Summary CSV (`匯出統計與分佈特徵 CSV`)** for aggregated metrics, quantiles, and 50 ms histogram bins.
+   - **Re-export from history:** Scroll to **Recent Formal Sessions** on the home screen (up to 30 runs stored in `localStorage` under `dimsum_history_v3`) and click **View Charts** to reopen any past run and export its CSV/PNG.
+   - Send the downloaded `.csv` file to the research team via WhatsApp or email if auto-upload is unavailable.
+
+### Key Metrics Computed
+- **Stage 1 (SRT):** Median RT (`srt_median_ms`)
+- **Stage 2 (CRT):** Median RT, Mean, SD, Accuracy %, and `CRT − SRT` difference (`crt_revised_ms`)
+- **Stage 3 (Go/No-Go):** Go Median RT, IIV-RT coefficient of variation % (requires ≥30 valid Go trials), Commission Error % (No-Go taps), Omission Error % (Go timeouts)
+- **Stage 4 (1-Back):** Balanced Accuracy % (`BA`), Accuracy %, Median RT
+- **Distribution & QC:** `Min`, `P10`, `P25`, `P50`, `P75`, `P90`, `Max`, `IQR`, `CV%`, `Lapse Tail (P90 − P50)`, 50 ms histogram bins, and `quality_status`
